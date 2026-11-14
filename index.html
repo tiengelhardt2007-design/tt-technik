@@ -290,7 +290,12 @@ async function oeffneDatei(file) {
 }
 function oeffneText(text, name, merken) {
   let d;
-  try { d = JSON.parse(text); } catch { alert("Diese Datei ist keine TT-Technik-Analyse."); return; }
+  try { d = JSON.parse(text); } catch {
+    // 14.11.: auch die Teilen-HTML (Schlag-Ansicht_….html) annehmen – die Analyse steckt darin
+    const m = "const EINGEBETTET = ", i = text.indexOf(m), j = text.indexOf(";   // bei einer Einzeldatei", i);
+    try { d = i >= 0 && j > i ? JSON.parse(text.slice(i + m.length, j)) : null; } catch { d = null; }
+    if (!d) { alert("Diese Datei ist keine TT-Technik-Analyse. Bitte die .ttschlag-Datei (oder Schlag-Ansicht_….html) wählen. Falls der Download aus GitHub kam: im Browser angemeldet sein, sonst lädt er eine Anmeldeseite statt der Datei."); return; }
+  }
   if (!d || !d.schlaege) { alert("Diese Datei ist keine TT-Technik-Analyse."); return; }
   if (merken) speichere({ id: name + "|" + d.titel, name, titel: d.titel, anzahl: d.schlaege.length, zeit: Date.now(), text });
   starteAnsicht(d, name);
