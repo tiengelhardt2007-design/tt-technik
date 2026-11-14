@@ -1,0 +1,25 @@
+{
+  "name": "TT Technik – Tischtennis-Technikanalyse",
+  "short_name": "TT Technik",
+  "description": "Schläge in 3D ansehen: Skelett, Video, Ball, Schläger und Verbesserungen.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1420",
+  "theme_color": "#0f1420",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "file_handlers": [
+    { "action": "./", "accept": { "application/x-ttschlag": [".ttschlag"] } }
+  ],
+  "share_target": {
+    "action": "./teilen-empfangen",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": { "files": [ { "name": "datei", "accept": [".ttschlag", "application/json", "application/octet-stream", "*/*"] } ] }
+  }
+}

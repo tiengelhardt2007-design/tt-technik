@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1420">
+<title>TT Technik</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root {
+    --bg:#0f1420; --flaeche:#161d2c; --flaeche2:#1d2639; --linie:#2a344a;
+    --text:#e8ecf4; --leise:#93a0b8; --akzent:#3d8bfd; --akzent2:#ff8a3d;
+    --gut:#2fbf71; --warn:#ff5d5d; --gelb:#f1c40f; --radius:14px;
+    --schatten:0 6px 24px rgba(0,0,0,.25);
+  }
+  :root[data-theme="light"] {
+    --bg:#f3f5f9; --flaeche:#ffffff; --flaeche2:#eef1f6; --linie:#dde3ec;
+    --text:#152033; --leise:#5d6b82; --schatten:0 4px 18px rgba(20,30,50,.08);
+  }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+    --bg:#f3f5f9; --flaeche:#ffffff; --flaeche2:#eef1f6; --linie:#dde3ec;
+    --text:#152033; --leise:#5d6b82; --schatten:0 4px 18px rgba(20,30,50,.08); } }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; background:var(--bg); color:var(--text);
+    font:15px/1.5 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  button, select, input { font:inherit; color:inherit; }
+  .versteckt { display:none !important; }
+
+  /* ---------- Kopfleiste */
+  .kopf { position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:12px;
+    padding:calc(10px + env(safe-area-inset-top)) 16px 10px; background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px); border-bottom:1px solid var(--linie); }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px; }
+  .logo svg { width:30px; height:30px; }
+  .kopf .titel { color:var(--leise); font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; flex:1; }
+  .knopf { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:40px; padding:0 14px;
+    border-radius:10px; border:1px solid var(--linie); background:var(--flaeche); cursor:pointer; white-space:nowrap; }
+  .knopf:hover { border-color:var(--akzent); }
+  .knopf.primaer { background:var(--akzent); border-color:var(--akzent); color:#fff; font-weight:600; }
+  .knopf.rund { width:40px; padding:0; }
+  .knopf.aktiv { background:color-mix(in srgb, var(--akzent) 18%, var(--flaeche)); border-color:var(--akzent); }
+
+  /* ---------- Startseite */
+  #start { max-width:880px; margin:0 auto; padding:32px 16px 48px; }
+  .held { text-align:center; padding:28px 8px 8px; }
+  .held h1 { font-size:clamp(26px, 5vw, 38px); margin:0 0 8px; letter-spacing:-.5px; }
+  .held p { color:var(--leise); margin:0 auto 24px; max-width:560px; }
+  .ablage { border:2px dashed var(--linie); border-radius:var(--radius); padding:28px 16px; text-align:center;
+    background:var(--flaeche); transition:.15s; }
+  .ablage.ueber { border-color:var(--akzent); background:color-mix(in srgb, var(--akzent) 8%, var(--flaeche)); }
+  .ablage .knopf.primaer { min-height:52px; padding:0 26px; font-size:16px; }
+  .ablage small { display:block; color:var(--leise); margin-top:12px; }
+  .liste h2 { font-size:15px; color:var(--leise); font-weight:600; margin:32px 0 10px; }
+  .eintrag { display:flex; align-items:center; gap:12px; padding:12px 14px; background:var(--flaeche);
+    border:1px solid var(--linie); border-radius:12px; margin-bottom:8px; cursor:pointer; }
+  .eintrag:hover { border-color:var(--akzent); }
+  .eintrag .i { width:40px; height:40px; border-radius:10px; display:grid; place-items:center;
+    background:color-mix(in srgb, var(--akzent) 16%, transparent); color:var(--akzent); font-weight:700; }
+  .eintrag .t { flex:1; min-width:0; } .eintrag .t b { display:block; }
+  .eintrag .t span { color:var(--leise); font-size:13px; }
+  .eintrag .weg { background:none; border:none; color:var(--leise); cursor:pointer; font-size:20px; padding:4px 8px; }
+  .merkmale { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-top:28px; }
+  .merkmale div { background:var(--flaeche); border:1px solid var(--linie); border-radius:12px; padding:14px; }
+  .merkmale b { display:block; margin-bottom:2px; } .merkmale span { color:var(--leise); font-size:13px; }
+
+  /* ---------- Analyse */
+  #ansicht { padding:12px 16px 24px; max-width:1500px; margin:0 auto; }
+  /* 14.11.: am Handy war die Seite breiter als der Bildschirm (Grid/Flex-Kinder mit min-width:auto) */
+  :where(#ansicht, #ansicht *) { min-width:0; }
+  html, body { max-width:100%; overflow-x:hidden; }
+  .schlagleiste { display:flex; gap:6px; overflow-x:auto; padding:2px 0 10px; scrollbar-width:thin; }
+  .schlagleiste button { flex:0 0 auto; min-width:46px; height:40px; border-radius:10px; border:1px solid var(--linie);
+    background:var(--flaeche); cursor:pointer; position:relative; font-variant-numeric:tabular-nums; }
+  .schlagleiste button.aktiv { background:var(--akzent); color:#fff; border-color:var(--akzent); }
+  .schlagleiste button i { position:absolute; top:5px; right:5px; width:7px; height:7px; border-radius:50%; }
+  .raster { display:grid; grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr); gap:14px; align-items:start; }
+  .karte { background:var(--flaeche); border:1px solid var(--linie); border-radius:var(--radius); box-shadow:var(--schatten); }
+  .buehne { position:relative; height:min(62vh, 620px); border-radius:var(--radius) var(--radius) 0 0; overflow:hidden; touch-action:none; }
+  .buehne canvas { display:block; }
+  .overlay { position:absolute; left:12px; top:12px; display:flex; gap:6px; flex-wrap:wrap; }
+  .pille { background:color-mix(in srgb, var(--bg) 75%, transparent); backdrop-filter:blur(6px); border:1px solid var(--linie);
+    border-radius:999px; padding:5px 11px; font-size:13px; }
+  .pille.phase { font-weight:600; }
+  .blicke { position:absolute; right:10px; top:10px; display:flex; flex-direction:column; gap:6px; }
+  .blicke button { width:40px; height:40px; border-radius:10px; border:1px solid var(--linie);
+    background:color-mix(in srgb, var(--bg) 75%, transparent); backdrop-filter:blur(6px); cursor:pointer; font-size:12px; }
+  .spieler { padding:12px 14px 14px; border-top:1px solid var(--linie); }
+  .spielzeile { display:flex; align-items:center; gap:10px; }
+  .play { width:48px; height:48px; border-radius:50%; border:none; background:var(--akzent); color:#fff; font-size:18px; cursor:pointer; flex:0 0 auto; }
+  .zeitachse { flex:1; position:relative; padding:14px 0 18px; }
+  .zeitachse input { width:100%; accent-color:var(--akzent); }
+  .marke { position:absolute; bottom:0; transform:translateX(-50%); font-size:11px; color:var(--leise); white-space:nowrap; cursor:pointer; }
+  .marke::before { content:""; position:absolute; left:50%; top:-10px; width:2px; height:8px; background:var(--leise); }
+  .marke.t { color:var(--gelb); } .marke.t::before { background:var(--gelb); }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  .chips button, .chips select { min-height:36px; padding:0 12px; border-radius:999px; border:1px solid var(--linie);
+    background:var(--flaeche2); cursor:pointer; font-size:13px; }
+  .chips button.aktiv { border-color:var(--akzent); color:var(--akzent); }
+  .seite > .karte + .karte { margin-top:14px; }
+  .videobox { padding:10px; } .videobox video { width:100%; border-radius:10px; background:#000; display:block; aspect-ratio:16/9; }
+  .inhalt { padding:16px; }
+  .inhalt h2 { font-size:17px; margin:0 0 4px; } .inhalt h3 { font-size:14px; margin:18px 0 8px; color:var(--leise); font-weight:600; text-transform:uppercase; letter-spacing:.6px; }
+  .unter { color:var(--leise); font-size:13px; }
+  .tipp { border-radius:12px; padding:12px 14px; margin:10px 0; background:var(--flaeche2); border-left:4px solid var(--akzent2); }
+  .tipp.haupt { border-left-color:var(--warn); background:color-mix(in srgb, var(--warn) 10%, var(--flaeche2)); }
+  .tipp .k { font-size:12px; color:var(--leise); text-transform:uppercase; letter-spacing:.5px; }
+  .tipp b { display:block; font-size:16px; margin:2px 0 4px; }
+  .tipp.gut { border-left-color:var(--gut); background:color-mix(in srgb, var(--gut) 10%, var(--flaeche2)); }
+  .kacheln { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+  .kachel { background:var(--flaeche2); border-radius:12px; padding:10px 12px; }
+  .kachel b { display:block; font-size:22px; font-variant-numeric:tabular-nums; }
+  .kachel b small { font-size:12px; color:var(--leise); font-weight:500; }
+  .kachel span { color:var(--leise); font-size:12.5px; }
+  .schnitt { margin:10px 0 0; }
+  .ball div { display:flex; gap:8px; margin:6px 0; font-size:14px; } .ball i { flex:0 0 10px; height:10px; border-radius:50%; margin-top:6px; }
+  details { border-top:1px solid var(--linie); margin-top:14px; padding-top:8px; }
+  summary { cursor:pointer; color:var(--leise); font-weight:600; padding:6px 0; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  td { padding:7px 4px; border-bottom:1px solid var(--linie); vertical-align:top; }
+  td.w { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .st-ok { color:var(--gut); } .st-warn { color:var(--warn); font-weight:600; }
+  .tabs { display:none; }
+  .hilfe { padding:16px 18px; margin-bottom:12px; position:relative; }
+  .hilfe h2 { margin:0 0 6px; font-size:17px; } .hilfe ol { margin:0; padding-left:20px; } .hilfe li { margin:4px 0; }
+  .hilfe .zu { position:absolute; right:10px; top:8px; background:none; border:none; font-size:24px; color:var(--leise); cursor:pointer; }
+
+  /* ---------- Handy */
+  @media (max-width: 920px) {
+    .raster { grid-template-columns:minmax(0, 1fr); }
+    #ansicht { padding:8px 10px calc(20px + env(safe-area-inset-bottom)); }
+    .tabs { display:flex; gap:4px; background:var(--flaeche); border:1px solid var(--linie); padding:4px; border-radius:12px; margin-bottom:10px; }
+    .tabs button { flex:1; min-height:38px; border:none; background:none; border-radius:9px; cursor:pointer; font-weight:600; color:var(--leise); }
+    .tabs button.aktiv { background:var(--akzent); color:#fff; }
+    .buehne { height:52vh; }
+    body[data-tab="video"] .buehne { display:none; }
+    body[data-tab="3d"] .videobox { display:none; }
+    body[data-tab="video"] .videobox video { aspect-ratio:auto; max-height:52vh; }
+    .kopf .titel { font-size:12px; }
+    .hilfe-pc { display:none; }
+  }
+  @media (min-width: 921px) { .nur-handy { display:none; } }
+  @media (max-width: 920px) { #videokarte { display:none; } }
+</style>
+</head>
+<body data-tab="3d">
+
+<header class="kopf">
+  <div class="logo" id="heim" style="cursor:pointer">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="26" cy="26" r="20" fill="#3d8bfd"/><rect x="34" y="38" width="9" height="24" rx="4" transform="rotate(-40 38 50)" fill="#c8a165"/><circle cx="50" cy="14" r="7" fill="#ff8a3d"/></svg>
+    <span>TT Technik</span>
+  </div>
+  <div class="titel" id="titel"></div>
+  <button class="knopf rund versteckt" id="hilfeKnopf" title="So liest du die Analyse">?</button>
+  <button class="knopf rund" id="thema" title="Hell/Dunkel">◐</button>
+</header>
+
+<!-- ================= Startseite ================= -->
+<section id="start">
+  <div class="held">
+    <h1>Deine Technik in 3D</h1>
+    <p>Öffne eine Analyse-Datei (<b>.ttschlag</b>) – jeder Schlag als 3D-Modell mit Video, Ball, Schläger und den wichtigsten Verbesserungen.</p>
+  </div>
+  <div class="ablage" id="ablage">
+    <button class="knopf primaer" id="oeffnen">Analyse öffnen</button>
+    <input type="file" id="datei" accept=".ttschlag,.json,application/json" class="versteckt">
+    <small>oder Datei hierher ziehen · Dateien bleiben auf deinem Gerät</small>
+  </div>
+  <div class="liste" id="liste"></div>
+  <div class="merkmale">
+    <div><b>3D von allen Seiten</b><span>Drehen, zoomen, Zeitlupe bis 0,1×</span></div>
+    <div><b>Ein Hauptpunkt</b><span>Was du als Nächstes verbessern solltest – in Trainersprache</span></div>
+    <div><b>Ball & Schläger</b><span>Aufprall, Treffpunkt, Ballgeschwindigkeit</span></div>
+  </div>
+</section>
+
+<!-- ================= Analyse ================= -->
+<section id="ansicht" class="versteckt">
+  <div class="karte hilfe versteckt" id="hilfe">
+    <button class="zu" id="hilfeZu" aria-label="Schließen">×</button>
+    <h2>So liest du deine Analyse</h2>
+    <ol>
+      <li><b>Schlag wählen</b> – oben die Nummern. Roter Punkt = es gibt einen Hauptpunkt, grün = alles im Zielbereich.</li>
+      <li><b>Abspielen</b> – ▶ startet die Zeitlupe, die Marken springen zu Ausholen, Treffpunkt, Ausschwung.</li>
+      <li><b>3D drehen</b> – mit dem Finger ziehen, mit zwei Fingern zoomen. Rot = rechte Körperseite, orange = Schlaghand.</li>
+      <li><b>Hauptpunkt</b> – das Wichtigste zuerst verbessern; der Rest kommt danach.</li>
+      <li><b>Ball</b> – blaue Spur = Ball kommt, Ringe = Aufprall, gelber Ring = Treffpunkt am Schläger.</li>
+    </ol>
+    <p class="unter">Die Zielwerte sind Startwerte nach dem Leitbild – im Zweifel mit dem Trainer besprechen.</p>
+  </div>
+  <div class="schlagleiste" id="schlaege"></div>
+  <div class="tabs nur-handy" id="tabs">
+    <button data-tab="3d" class="aktiv">3D</button><button data-tab="video">Video</button><button data-tab="beides">Beides</button>
+  </div>
+  <div class="raster">
+    <div class="karte">
+      <div class="buehne" id="drei">
+        <div class="overlay"><span class="pille phase" id="phase"></span><span class="pille" id="schlaegerinfo"></span></div>
+        <div class="blicke">
+          <button data-blick="seite" title="Seite">Seite</button><button data-blick="hinten" title="Von hinten">Hint.</button>
+          <button data-blick="vorne" title="Von vorne">Vorn</button><button data-blick="oben" title="Von oben">Oben</button>
+        </div>
+      </div>
+      <div class="videobox nur-handy"></div>
+      <div class="spieler">
+        <div class="spielzeile">
+          <button class="play" id="play" aria-label="Abspielen">▶</button>
+          <div class="zeitachse"><input type="range" id="regler" min="0" max="100" value="0"><div id="marken"></div></div>
+        </div>
+        <div class="chips">
+          <select id="tempo"><option value="0.1">0,1×</option><option value="0.25" selected>0,25×</option><option value="0.5">0,5×</option><option value="1">1×</option></select>
+          <button data-sprung="ausholen">Ausholen</button><button data-sprung="treffpunkt">Treffpunkt</button><button data-sprung="ausschwung">Ausschwung</button>
+          <span class="unter hilfe-pc" style="align-self:center;margin-left:auto">Ziehen = drehen · Rad = zoomen · Rechtsklick = schieben</span>
+        </div>
+      </div>
+    </div>
+    <div class="seite">
+      <div class="karte videobox" id="videokarte"><video id="video" muted playsinline preload="auto"></video></div>
+      <div class="karte inhalt">
+        <h2 id="kopfzeile"></h2><div class="unter" id="beschr"></div>
+        <div id="tipps"></div>
+        <div id="ball" class="ball"></div>
+        <details id="messwerte"><summary>Alle Messwerte</summary><table id="tabelle"></table><p class="unter" id="refhinweis"></p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const EINGEBETTET = /*DATEN*/null;   // bei einer Einzeldatei zum Teilen steht hier die Analyse
+const $ = id => document.getElementById(id);
+
+// ---------------------------------------------------------------- Thema
+const themaSpeicher = (() => { try { return localStorage.getItem("thema"); } catch { return null; } })();
+if (themaSpeicher) document.documentElement.dataset.theme = themaSpeicher;
+$("thema").onclick = () => {
+  const dunkelJetzt = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() === "#0f1420";
+  const neu = dunkelJetzt ? "light" : "dark";
+  document.documentElement.dataset.theme = neu;
+  try { localStorage.setItem("thema", neu); } catch {}
+  if (szene) szene.background = new THREE.Color(hintergrund());
+};
+const hintergrund = () => getComputedStyle(document.documentElement).getPropertyValue("--flaeche").trim();
+
+// ---------------------------------------------------------------- Ablage (zuletzt geöffnet, nur auf dem Gerät)
+const DB = () => new Promise((ok, err) => {
+  const r = indexedDB.open("tt-technik", 1);
+  r.onupgradeneeded = () => r.result.createObjectStore("analysen", { keyPath: "id" });
+  r.onsuccess = () => ok(r.result); r.onerror = () => err(r.error);
+});
+async function speichere(eintrag) {
+  try { const db = await DB(); db.transaction("analysen", "readwrite").objectStore("analysen").put(eintrag); } catch {}
+}
+async function alle() {
+  try { const db = await DB();
+    return await new Promise(ok => { const r = db.transaction("analysen").objectStore("analysen").getAll();
+      r.onsuccess = () => ok(r.result.sort((a, b) => b.zeit - a.zeit)); r.onerror = () => ok([]); });
+  } catch { return []; }
+}
+async function loesche(id) {
+  try { const db = await DB(); db.transaction("analysen", "readwrite").objectStore("analysen").delete(id); } catch {}
+  zeigeListe();
+}
+async function zeigeListe() {
+  const l = await alle();
+  $("liste").innerHTML = l.length ? "<h2>Zuletzt geöffnet</h2>" : "";
+  for (const e of l) {
+    const d = document.createElement("div"); d.className = "eintrag";
+    d.innerHTML = `<div class="i">${e.anzahl}</div><div class="t"><b></b><span></span></div><button class="weg" title="Entfernen">×</button>`;
+    d.querySelector("b").textContent = e.name;
+    d.querySelector("span").textContent = `${e.anzahl} Schläge · ${e.titel} · geöffnet ${new Date(e.zeit).toLocaleDateString("de-DE")}`;
+    d.onclick = ev => { if (ev.target.classList.contains("weg")) { ev.stopPropagation(); loesche(e.id); } else oeffneText(e.text, e.name, false); };
+    $("liste").appendChild(d);
+  }
+}
+
+// ---------------------------------------------------------------- Datei öffnen
+async function oeffneDatei(file) {
+  const text = await file.text();
+  oeffneText(text, file.name.replace(/\.(ttschlag|json)$/i, ""), true);
+}
+function oeffneText(text, name, merken) {
+  let d;
+  try { d = JSON.parse(text); } catch { alert("Diese Datei ist keine TT-Technik-Analyse."); return; }
+  if (!d || !d.schlaege) { alert("Diese Datei ist keine TT-Technik-Analyse."); return; }
+  if (merken) speichere({ id: name + "|" + d.titel, name, titel: d.titel, anzahl: d.schlaege.length, zeit: Date.now(), text });
+  starteAnsicht(d, name);
+}
+$("oeffnen").onclick = () => $("datei").click();
+$("datei").onchange = e => e.target.files[0] && oeffneDatei(e.target.files[0]);
+const abl = $("ablage");
+["dragenter", "dragover"].forEach(t => abl.addEventListener(t, e => { e.preventDefault(); abl.classList.add("ueber"); }));
+["dragleave", "drop"].forEach(t => abl.addEventListener(t, e => { e.preventDefault(); abl.classList.remove("ueber"); }));
+abl.addEventListener("drop", e => e.dataTransfer.files[0] && oeffneDatei(e.dataTransfer.files[0]));
+// PC: Doppelklick auf .ttschlag (installierte App, file_handlers)
+if ("launchQueue" in window) launchQueue.setConsumer(async p => { if (p.files?.length) oeffneDatei(await p.files[0].getFile()); });
+// Handy: „Teilen → TT Technik“ (share_target, der Service Worker legt die Datei im Cache ab)
+if (new URLSearchParams(location.search).has("geteilt") && "caches" in window) {
+  caches.open("tt-geteilt").then(async c => { const r = await c.match("/geteilt"); if (r) { oeffneText(await r.text(), "Geteilte Analyse", true); c.delete("/geteilt"); } });
+}
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+$("heim").onclick = () => { if (!EINGEBETTET) { stopp?.(); $("ansicht").classList.add("versteckt"); $("start").classList.remove("versteckt"); $("titel").textContent = ""; zeigeListe(); } };
+
+// ---------------------------------------------------------------- 3D-Szene
+let D, FPS, N, idx, KNOCHEN, szene, kamera, renderer, steuer, P;
+let gelenke, knochen, spurGeo, ballKugel, ballSpurGeo, ballSpur, ringe, griff, blatt;
+let schleifeLaeuft = false;
+let S = null, k = 0, spielt = false, letzteZeit = 0, uhr = 0, videoOk = false, MIT_CLIPS = true;
+const oben = new THREE.Vector3(0, 1, 0);
+const W = (x, y, z) => new THREE.Vector3(x, z, -y);   // Welt: X Gegenseite, Y links, Z oben
+const RECHTS = n => n.startsWith("R");
+const box = $("drei"), video = $("video"), regler = $("regler"), tempo = $("tempo");
+
+function baueSzene() {
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  box.prepend(renderer.domElement);
+  szene = new THREE.Scene(); szene.background = new THREE.Color(hintergrund());
+  kamera = new THREE.PerspectiveCamera(40, 1, 0.05, 60);
+  steuer = new OrbitControls(kamera, renderer.domElement); steuer.enableDamping = true;
+  szene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1.6));
+  const sonne = new THREE.DirectionalLight(0xffffff, 1.2); sonne.position.set(2, 6, 3); szene.add(sonne);
+  szene.add(new THREE.GridHelper(10, 20, 0x5a6478, 0x2f384a));
+  P = D.platte;
+  const platte = new THREE.Mesh(new THREE.BoxGeometry(P.l, 0.03, P.b), new THREE.MeshStandardMaterial({ color: 0x1f4fa0, roughness: .55 }));
+  platte.position.copy(W(0, 0, P.h - .015)); szene.add(platte);
+  const linie = (pts, f) => szene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: f })));
+  const l = P.l / 2, b = P.b / 2, h = P.h + .001;
+  linie([W(-l,-b,h),W(l,-b,h),W(l,b,h),W(-l,b,h),W(-l,-b,h)], 0xffffff); linie([W(-l,0,h),W(l,0,h)], 0xffffff);
+  const nb = b + P.netz_ueber;
+  const netz = new THREE.Mesh(new THREE.PlaneGeometry(2 * nb, P.netz_h), new THREE.MeshBasicMaterial({ color: 0x222222, transparent: true, opacity: .45, side: THREE.DoubleSide }));
+  netz.position.copy(W(0, 0, P.h + P.netz_h / 2)); netz.rotation.y = Math.PI / 2; szene.add(netz);
+  for (const [x, y] of [[-l+.15,-b+.1],[l-.15,-b+.1],[l-.15,b-.1],[-l+.15,b-.1]]) {
+    const bein = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, P.h), new THREE.MeshStandardMaterial({ color: 0x777777 }));
+    bein.position.copy(W(x, y, P.h / 2)); szene.add(bein);
+  }
+  const matR = new THREE.MeshStandardMaterial({ color: 0xe0413a }), matL = new THREE.MeshStandardMaterial({ color: 0xc9d1de });
+  const matG = new THREE.MeshStandardMaterial({ color: 0xff8a3d });
+  gelenke = N.map(n => { const m = new THREE.Mesh(new THREE.SphereGeometry(.026, 14, 10), n === "RWrist" ? matG : RECHTS(n) ? matR : matL); szene.add(m); return m; });
+  const zyl = new THREE.CylinderGeometry(.019, .019, 1, 10);
+  knochen = KNOCHEN.map(([a, b]) => { const m = new THREE.Mesh(zyl, RECHTS(b) ? matR : matL); szene.add(m); return [idx[a], idx[b], m]; });
+  spurGeo = new THREE.BufferGeometry(); szene.add(new THREE.Line(spurGeo, new THREE.LineBasicMaterial({ color: 0xff8a3d })));
+  ballKugel = new THREE.Mesh(new THREE.SphereGeometry(.03, 16, 12), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffaa33, emissiveIntensity: .6 }));
+  ballKugel.visible = false; szene.add(ballKugel);
+  ballSpurGeo = new THREE.BufferGeometry(); ballSpur = new THREE.Line(ballSpurGeo, new THREE.LineBasicMaterial({ color: 0x33c3ff })); szene.add(ballSpur);
+  ringe = new THREE.Group(); szene.add(ringe);
+  blatt = baueSchlaeger(); griff = blatt; blatt.visible = false; szene.add(blatt);
+  groesse();
+  if (!schleifeLaeuft) { schleifeLaeuft = true; addEventListener("resize", groesse); new ResizeObserver(groesse).observe(box); requestAnimationFrame(schleife); }
+}
+function groesse() {
+  const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+  renderer.setSize(w, h); kamera.aspect = w / h; kamera.updateProjectionMatrix();
+}
+function zeigeFrame(werte) {
+  const p = i => W(werte[3*i], werte[3*i+1], werte[3*i+2]);
+  N.forEach((_, i) => gelenke[i].position.copy(p(i)));
+  for (const [a, b, m] of knochen) {
+    const pa = p(a), pb = p(b), d = pb.clone().sub(pa), len = d.length();
+    m.visible = len > 1e-4 && len < 1.2;
+    m.position.copy(pa).addScaledVector(d, .5); m.scale.set(1, len, 1); m.quaternion.setFromUnitVectors(oben, d.normalize());
+  }
+}
+// Echter Schläger als EIN Teil (14.11.2026): ovales Blatt mit Holzkante, rot vorn / schwarz hinten,
+// flacher Griff fest am Blatt. Lokale Achsen: x = quer, y = Längsachse (zur Spitze), z = Blattnormale
+// (rote Seite). Ursprung = Blattansatz (Punkt 2 der Markierung).
+const SCHL = { lang: .158, breit: .150, holz: .006, belag: .0022, griffLang: .100 };
+function baueSchlaeger() {
+  const g = new THREE.Group();
+  const oval = new THREE.Shape(); oval.absellipse(0, SCHL.lang / 2, SCHL.breit / 2, SCHL.lang / 2, 0, Math.PI * 2, false, 0);
+  const holz = new THREE.MeshStandardMaterial({ color: 0xc9a46a, roughness: .7 });
+  const kern = new THREE.Mesh(new THREE.ExtrudeGeometry(oval, { depth: SCHL.holz, bevelEnabled: false, curveSegments: 40 }), holz);
+  kern.position.z = -SCHL.holz / 2; g.add(kern);
+  const belag = (farbe, z, dreh) => {
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(oval, { depth: SCHL.belag, bevelEnabled: false, curveSegments: 40 }),
+      new THREE.MeshStandardMaterial({ color: farbe, roughness: .9 }));
+    m.scale.set(.985, .985, 1); m.position.set(0, SCHL.lang * .0075, z); if (dreh) m.rotation.y = Math.PI; return m;
+  };
+  g.add(belag(0xd21f26, SCHL.holz / 2, false));                 // vorn rot
+  g.add(belag(0x151515, -SCHL.holz / 2, true));                 // hinten schwarz
+  const gs = new THREE.Shape();                                 // Griff: leicht ausgestellt (Flared)
+  gs.moveTo(-.013, .015); gs.lineTo(.013, .015); gs.lineTo(.0145, -SCHL.griffLang + .02);
+  gs.quadraticCurveTo(.017, -SCHL.griffLang, .0, -SCHL.griffLang); gs.quadraticCurveTo(-.017, -SCHL.griffLang, -.0145, -SCHL.griffLang + .02);
+  gs.lineTo(-.013, .015);
+  const tiefe = SCHL.holz + 2 * SCHL.belag + .012;
+  const griffM = new THREE.Mesh(new THREE.ExtrudeGeometry(gs, { depth: tiefe, bevelEnabled: true, bevelSize: .002, bevelThickness: .002, bevelSegments: 2 }), holz);
+  griffM.position.z = -tiefe / 2; g.add(griffM);
+  return g;
+}
+function zeigeSchlaeger(j) {
+  const e = S.schlaeger && S.schlaeger[j];
+  blatt.visible = !!e;
+  const info = $("schlaegerinfo");
+  if (!S.schlaeger) { info.classList.add("versteckt"); return; }
+  info.classList.remove("versteckt");
+  if (!e) { info.textContent = "Schläger: nicht erkannt"; return; }
+  const s = e.p, p = i => W(s[3*i], s[3*i+1], s[3*i+2]);
+
+  info.textContent = (e.g ? "Schläger geschätzt" : "Schläger gemessen") + (e.w != null ? ` · ${e.w.toFixed(1)} cm/Bild` : "");
+  const g1 = p(1), b2 = p(2);
+  const achse = b2.clone().sub(g1).normalize();
+  let quer = p(4).sub(p(3));
+  const n = new THREE.Vector3().crossVectors(quer, achse).normalize();
+  quer = new THREE.Vector3().crossVectors(achse, n).normalize();
+  blatt.position.copy(g1);
+  blatt.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(quer, achse, n));
+}
+function zeigeBall(j) {
+  if (!S.ball) { ballKugel.visible = ballSpur.visible = false; return; }
+  const b = S.ball[j]; ballKugel.visible = !!b; if (b) ballKugel.position.copy(W(b[0], b[1], b[2]));
+  const spur = []; for (let i = Math.max(0, j - 60); i <= j; i++) if (S.ball[i]) spur.push(W(...S.ball[i]));
+  ballSpur.visible = spur.length > 1; if (spur.length > 1) ballSpurGeo.setFromPoints(spur);
+  ringe.children.forEach(r => r.visible = S.frames[j] >= r.userData.lokal - 2);
+}
+
+// ---------------------------------------------------------------- Ablauf
+const videoZeit = f => MIT_CLIPS ? (f - S.clip_start + .5) / FPS : (D.start_frame + f + .5) / FPS;
+const bildAusZeit = t => MIT_CLIPS ? Math.round(t * FPS) + S.clip_start : Math.round(t * FPS) - D.start_frame;
+const naechster = f => { let best = 0; S.frames.forEach((g, j) => { if (Math.abs(g - f) < Math.abs(S.frames[best] - f)) best = j; }); return best; };
+function phaseVon(f) {
+  const ph = S.phasen;
+  if (Math.abs(f - ph.treffpunkt) <= 2) return "● Treffpunkt";
+  if (f < ph.ausholen) return "Bereitschaft";
+  if (f < ph.treffpunkt) return "Ausholen → Schlag";
+  if (f <= ph.ausschwung) return "Ausschwung";
+  return "Zurück in die Bereitschaft";
+}
+function setzeK(j, vonVideo = false) {
+  if (!S) return;
+  k = Math.max(0, Math.min(S.frames.length - 1, j)); regler.value = k;
+  zeigeFrame(S.punkte[k]); zeigeBall(k); zeigeSchlaeger(k);
+  $("phase").textContent = phaseVon(S.frames[k]);
+  if (videoOk && !vonVideo) video.currentTime = videoZeit(S.frames[k]);
+}
+function blick(art) {
+  const t = steuer.target, d = 4.2;
+  const pos = { seite: [0, -d, .3], hinten: [-d, 0, .6], vorne: [d, 0, .6], oben: [.01, 0, d] }[art];
+  kamera.position.copy(t).add(W(...pos)); steuer.update();
+}
+function stopp() { spielt = false; video.pause(); $("play").textContent = "▶"; }
+$("play").onclick = () => {
+  if (spielt) return stopp();
+  spielt = true; $("play").textContent = "❚❚";
+  if (k >= S.frames.length - 1) setzeK(0);
+  uhr = S.frames[k]; letzteZeit = performance.now();
+  if (videoOk) { video.playbackRate = +tempo.value; video.play().catch(() => {}); }
+};
+tempo.onchange = () => { if (videoOk) video.playbackRate = +tempo.value; };
+regler.oninput = () => { stopp(); setzeK(+regler.value); };
+document.querySelectorAll("[data-blick]").forEach(b => b.onclick = () => blick(b.dataset.blick));
+document.querySelectorAll("[data-sprung]").forEach(b => b.onclick = () => { stopp(); setzeK(naechster(S.phasen[b.dataset.sprung])); });
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  document.body.dataset.tab = b.dataset.tab;
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("aktiv", x === b));
+  setTimeout(groesse, 0);
+});
+function schleife(jetzt) {
+  if (spielt && S) {
+    let f;
+    if (videoOk && !video.paused) f = bildAusZeit(video.currentTime);
+    else { uhr += (jetzt - letzteZeit) / 1000 * FPS * +tempo.value; f = uhr; }
+    if (f > S.frames[S.frames.length - 1]) { setzeK(0); uhr = S.frames[0]; if (videoOk) video.play().catch(() => {}); }
+    else setzeK(naechster(f), videoOk && !video.paused);
+  }
+  letzteZeit = jetzt; steuer.update(); renderer.render(szene, kamera);
+  requestAnimationFrame(schleife);
+}
+video.addEventListener("loadeddata", () => { videoOk = true; setzeK(k); });
+video.addEventListener("error", () => { videoOk = false; });
+
+function waehle(i) {
+  S = D.schlaege[i]; stopp();
+  [...$("schlaege").children].forEach((b, j) => b.classList.toggle("aktiv", j === i));
+  $("schlaege").children[i].scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  videoOk = false;
+  if (MIT_CLIPS) { if (S.clip) video.src = S.clip; } else video.src = "videos/" + D.videos[0];
+  regler.max = S.frames.length - 1;
+  const marken = $("marken"); marken.innerHTML = "";
+  for (const [n, f] of Object.entries(S.phasen)) {
+    const m = document.createElement("span"); m.className = "marke" + (n === "treffpunkt" ? " t" : "");
+    m.style.left = (100 * naechster(f) / (S.frames.length - 1)) + "%";
+    m.textContent = (innerWidth < 600 ? { ausholen: "Aush.", treffpunkt: "Treff.", ausschwung: "Schw." }
+      : { ausholen: "Ausholen", treffpunkt: "Treffpunkt", ausschwung: "Ausschwung" })[n];
+    m.onclick = () => { stopp(); setzeK(naechster(f)); }; marken.appendChild(m);
+  }
+  const hand = idx["RWrist"]; spurGeo.setFromPoints(S.punkte.map(w => W(w[3*hand], w[3*hand+1], w[3*hand+2])));
+  const hip = idx["Hip"], w0 = S.punkte[naechster(S.phasen.treffpunkt)];
+  steuer.target.copy(W(w0[3*hip] + .3, w0[3*hip+1], .85));
+  if (!kamera.userData.gesetzt) { blick("seite"); kamera.userData.gesetzt = true; }
+  ringe.clear();
+  for (const o of (S.aufpralle || [])) {
+    const r = new THREE.Mesh(new THREE.RingGeometry(.035, .06, 28), new THREE.MeshBasicMaterial({ color: o.x > 0 ? 0x2fbf71 : 0x33c3ff, side: THREE.DoubleSide }));
+    r.rotation.x = -Math.PI / 2; r.position.copy(W(o.x, o.y, P.h + .004)); r.userData.lokal = o.lokal; ringe.add(r);
+  }
+  if (S.ball_treffer) {
+    const q = S.ball_treffer.punkt;
+    const r = new THREE.Mesh(new THREE.TorusGeometry(.05, .008, 8, 28), new THREE.MeshBasicMaterial({ color: 0xf1c40f }));
+    r.position.copy(W(q[0], q[1], q[2])); r.lookAt(kamera.position); r.userData.lokal = S.ball_treffer.lokal; ringe.add(r);
+  }
+  zeigeBewertung();
+  setzeK(naechster(S.phasen.ausholen));
+}
+
+// ---------------------------------------------------------------- Bewertung
+const fmt = (v, e) => (Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(2)) + (e ? " " + e : "");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function zeigeBewertung() {
+  $("kopfzeile").textContent = `Schlag ${S.nr}`;
+  $("beschr").textContent = (S.beschriftet ? `${S.schlagart.replace("_", " ")} · ${S.ballsituation.replaceAll("_", " ")} · ` : "") + `bei ${S.zeit_s} s`;
+  let h = "";
+  if (!S.beschriftet) h = `<p class="unter">Noch nicht beschriftet – ohne Schlagart und Ballsituation gibt es keine Bewertung, nur Messwerte.</p>`;
+  else if (!S.referenz) h = D.hinweis_referenz === "" ? "" : `<p class="unter">Für diese Kombination gibt es noch keine Vergleichswerte.</p>`;
+  else if (!S.tipps.length) h = `<div class="tipp gut"><div class="k">Ergebnis</div><b>Alles im Zielbereich 👍</b></div>`;
+  else h = `<h3>Verbesserung</h3>` + S.tipps.map((t, i) => `<div class="tipp ${i ? "" : "haupt"}">
+      <div class="k">${i ? "Danach" : "Hauptpunkt"} · ${esc(t.regel)}</div><b>${esc(t.tipp)}</b><span class="unter">${esc(t.befund)}</span></div>`).join("");
+  $("tipps").innerHTML = h;
+  const T = S.treffen;
+  if (T) {
+    const k = (wert, name) => wert == null ? "" :
+      `<div class="kachel"><b>${wert.toFixed(1).replace(".", ",")}<small> m/s</small></b><span>${name}</span></div>`;
+    $("tipps").innerHTML += `<h3>Im Treffpunkt</h3><div class="kacheln">${k(T.hand_ms, "Hand")}${k(T.schlaeger_ms, "Schläger")}${k(T.ball_ms, "Ball danach")}</div>` +
+      (T.schnitt ? `<p class="schnitt"><b>${esc(T.schnitt)}</b> <span class="unter">· Ball ${String(T.verhaeltnis).replace(".", ",")}× so schnell wie der Schläger
+        (Treffen ≈ 1,2×, Streicheln deutlich darunter – vorläufige Einordnung, mit Trainer prüfen)</span></p>` : "");
+  }
+  const zeilenBall = [];
+  if (S.ball_treffer) zeilenBall.push(["#f1c40f", S.ball_treffer.text]);
+  for (const o of (S.aufpralle || [])) zeilenBall.push([o.x > 0 ? "#2fbf71" : "#33c3ff", o.text]);
+  $("ball").innerHTML = S.ball ? `<h3>Ball</h3>` + (zeilenBall.length ? zeilenBall.map(([f, t]) => `<div><i style="background:${f}"></i><span>${esc(t)}</span></div>`).join("")
+      : `<p class="unter">Kein Aufprall sicher erkannt.</p>`) +
+      `<p class="unter">Blau = Ball kommt zu dir · Grün = dein Ball beim Gegner · Gelb = Treffpunkt am Schläger</p>` : "";
+  const zeilen = S.zeilen.map(z => {
+    const st = z.status ? (z.status === "ok" ? `<span class="st-ok">✓</span>` : `<span class="st-warn">${z.status === "hoch" ? "zu hoch" : "zu niedrig"}</span>`) : "";
+    const ber = z.bereich ? `${fmt(z.bereich[0])} – ${fmt(z.bereich[1])}` : "";
+    return `<tr><td>${esc(z.name)}</td><td class="w">${fmt(z.wert, z.einheit)}</td><td class="w unter">${ber}</td><td>${st}</td></tr>`;
+  }).join("");
+  $("tabelle").innerHTML = `<tr><td><b>Messwert</b></td><td class="w"><b>Wert</b></td><td class="w"><b>${S.referenz ? "Ziel" : ""}</b></td><td></td></tr>` + zeilen;
+  $("refhinweis").textContent = S.referenz ? D.hinweis_referenz : "";
+  $("messwerte").open = !S.tipps?.length && innerWidth > 920;
+}
+
+// ---------------------------------------------------------------- Start einer Analyse
+function starteAnsicht(daten, name) {
+  D = daten; FPS = D.fps; N = D.namen; idx = Object.fromEntries(N.map((n, i) => [n, i]));
+  KNOCHEN = [["Hip","RHip"],["RHip","RKnee"],["RKnee","RAnkle"],["RAnkle","RHeel"],["RAnkle","RBigToe"],["RBigToe","RSmallToe"],
+    ["Hip","LHip"],["LHip","LKnee"],["LKnee","LAnkle"],["LAnkle","LHeel"],["LAnkle","LBigToe"],["LBigToe","LSmallToe"],
+    ["Hip","Neck"],["Neck","Head"],["Neck","Nose"],["Neck","RShoulder"],["RShoulder","RElbow"],["RElbow","RWrist"],
+    ["Neck","LShoulder"],["LShoulder","LElbow"],["LElbow","LWrist"]].filter(([a, b]) => a in idx && b in idx);
+  MIT_CLIPS = !D.videos || !D.videos.length;
+  $("start").classList.add("versteckt"); $("ansicht").classList.remove("versteckt");
+  $("titel").textContent = (D.spieler ? D.spieler + " · " : "") + (name && name !== D.titel ? name + " · " : "") + D.titel;
+  // Video je nach Bildschirm in die Karte (PC) oder unter die 3D-Bühne (Handy)
+  const platz = () => (innerWidth <= 920 ? document.querySelector(".videobox.nur-handy") : $("videokarte")).appendChild(video);
+  platz(); if (!window._platz) { window._platz = true; addEventListener("resize", platz); }
+  if (!renderer) baueSzene(); else { szene.clear(); renderer.domElement.remove(); renderer.dispose(); renderer = null; baueSzene(); }
+  const leiste = $("schlaege"); leiste.innerHTML = "";
+  D.schlaege.forEach((s, i) => {
+    const b = document.createElement("button");
+    const farbe = !s.referenz ? "transparent" : s.tipps.length ? "var(--warn)" : "var(--gut)";
+    b.innerHTML = `${s.nr}<i style="background:${farbe}"></i>`; b.title = `Schlag ${s.nr} bei ${s.zeit_s} s`;
+    b.onclick = () => waehle(i); leiste.appendChild(b);
+  });
+  waehle(0);
+  $("hilfeKnopf").classList.remove("versteckt");
+  let gesehen = false; try { gesehen = !!localStorage.getItem("hilfe_gesehen"); } catch {}
+  $("hilfe").classList.toggle("versteckt", gesehen);
+}
+$("hilfeZu").onclick = () => { $("hilfe").classList.add("versteckt"); try { localStorage.setItem("hilfe_gesehen", "1"); } catch {} };
+$("hilfeKnopf").onclick = () => $("hilfe").classList.toggle("versteckt");
+
+if (EINGEBETTET) { $("heim").style.cursor = "default"; starteAnsicht(EINGEBETTET, ""); }
+else zeigeListe();
+</script>
+</body>
+</html>
