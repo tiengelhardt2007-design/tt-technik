@@ -199,6 +199,7 @@
     <button class="funktion" data-aktion="thema"><div class="sym">◐</div><b>Hell / Dunkel</b><span>Darstellung wechseln</span></button>
     <button class="funktion" data-aktion="hilfe"><div class="sym">❓</div><b>So funktioniert's</b><span>3D, Zeitlupe, Hauptpunkt</span></button>
     <button class="funktion" data-aktion="belag"><div class="sym">🎨</div><b>Belagfarbe Vorhand</b><span id="belagText">Rot</span></button>
+    <button class="funktion" data-aktion="kamera"><div class="sym">📷</div><b>Kamera prüfen</b><span>Zeitlupe &amp; Weitwinkel dieses Handys</span></button>
     <button class="funktion" data-aktion="info"><div class="sym">🔒</div><b>Datenschutz &amp; Über</b><span>Was mit deinen Daten passiert</span></button>
   </div></div>
 </section>
@@ -314,7 +315,8 @@ document.querySelectorAll(".funktion").forEach(k => k.onclick = () => {
   else if (a === "belag") { const neu = belagVorhand() === "rot" ? "schwarz" : "rot";
     try { localStorage.setItem("belag_vorhand", neu); } catch {} zeigeBelag();
     dialog("Belagfarbe Vorhand: " + (neu === "rot" ? "Rot" : "Schwarz"), "Die 3D-Ansicht färbt die Vorhandseite deines Schlägers jetzt " + (neu === "rot" ? "rot" : "schwarz") + ". Nochmal antippen zum Wechseln."); }
-  else if (a === "info") dialog("Datenschutz & Über", "Deine Analysen bleiben auf deinem Gerät – es wird nichts hochgeladen. Im Live-Coaching wird jedes Kamerabild sofort ausgewertet und verworfen, es entsteht kein Video. Analysen von anderen Personen nur mit deren Einverständnis teilen.<br><br>TT Technik · Version 0.4 · 3D-Technikanalyse nach dem Leitbild. Skelett im Live-Coaching: MediaPipe (Apache-2.0), 3D-Darstellung: three.js (MIT).");
+  else if (a === "info") dialog("Datenschutz & Über", "Deine Analysen bleiben auf deinem Gerät – es wird nichts hochgeladen. Im Live-Coaching wird jedes Kamerabild sofort ausgewertet und verworfen, es entsteht kein Video. Analysen von anderen Personen nur mit deren Einverständnis teilen.<br><br>TT Technik · Version 0.6 · 3D-Technikanalyse nach dem Leitbild. Skelett im Live-Coaching: MediaPipe (Apache-2.0), 3D-Darstellung: three.js (MIT).");
+  else if (a === "kamera") kameraPruefen();
   else if (a === "hilfe") { const d = document.createElement("div"); d.className = "bald-dialog";
     d.innerHTML = `<div><h3>So funktioniert's</h3><p>Analyse öffnen → Schlag oben wählen → ▶ für Zeitlupe. Mit dem Finger drehst du das 3D-Modell, mit zwei Fingern zoomst du. Der Hauptpunkt zeigt, was du als Nächstes verbessern solltest.</p><button class="knopf primaer">Los geht's</button></div>`;
     d.onclick = e => { if (e.target === d || e.target.tagName === "BUTTON") d.remove(); }; document.body.appendChild(d); }
@@ -324,6 +326,31 @@ window.oeffneGeteilt = async url => {
   try { const r = await fetch(url); oeffneText(await r.text(), "Geteilte Analyse", true); }
   catch (e) { alert("Die geteilte Datei konnte nicht gelesen werden."); }
 };
+// Kamera prüfen (nur Android-App, KameraPlugin.java): was gibt das Handy einer fremden App her?
+async function kameraPruefen() {
+  const C = window.Capacitor, K = C && (C.Plugins?.Kamera || (C.registerPlugin && C.registerPlugin("Kamera")));
+  if (!K || !C.isNativePlatform?.()) { dialog("Kamera prüfen", "Das geht nur in der Android-App TT Technik."); return; }
+  try {
+    const r = await K.pruefe(), hinten = r.kameras.filter(k => k.seite === "hinten").sort((a, b) => (b.bildwinkel_grad || 0) - (a.bildwinkel_grad || 0));
+    const zeile = k => `<li><b>${(k.bildwinkel_grad || "?")}° Bildwinkel</b>${k.bildwinkel_grad >= 95 ? " (Weitwinkel)" : ""}: normal bis ${k.fps_normal} fps · Zeitlupe für Apps: ${k.zeitlupe_freigegeben ? "<b>bis " + k.fps_zeitlupe_max + " fps</b> (" + k.zeitlupe.join(", ") + ")" : "nicht freigegeben"}</li>`;
+    const best = Math.max(0, ...hinten.map(k => k.fps_zeitlupe_max));
+    const fazit = best >= 240 ? "240 fps gehen auch in einer eigenen App – Aufnahme direkt in TT Technik möglich."
+      : best >= 120 ? `Fremde Apps bekommen höchstens ${best} fps. Für 240 fps weiter mit der Kamera-App filmen.`
+      : "Keine Zeitlupe für fremde Apps freigegeben – für die 3D-Aufnahme weiter mit der Kamera-App filmen.";
+    dialog("Kamera prüfen – " + r.geraet, `<ul style="text-align:left;padding-left:18px">${hinten.map(zeile).join("") || "<li>keine Rückkamera gefunden</li>"}</ul><p><b>${fazit}</b></p><p style="font-size:12px;opacity:.7">Android ${r.android}. Bitte Bildschirmfoto an Timo/Claude schicken.</p>`);
+  } catch (e) { dialog("Kamera prüfen", "Fehler: " + e); }
+}
+// Was kam da eigentlich an? (15.11.: Meldung „keine Analyse“ ohne Hinweis auf die Ursache)
+function dateiDiagnose(text) {
+  const f = window._letzteDatei || {}, n = (f.name || "").toLowerCase(), anf = text.slice(0, 400).toLowerCase();
+  let grund = "Das ist keine TT-Technik-Analyse.";
+  if (!text.length) grund = "Die Datei ist leer (0 Byte) – meist war der Download noch nicht fertig oder WhatsApp hat sie nicht ganz gespeichert. Bitte nochmal herunterladen.";
+  else if (text.startsWith("PK") || n.endsWith(".apk") || n.endsWith(".zip")) grund = "Das ist ein Programm- oder ZIP-Paket (z. B. die App-Installationsdatei), keine Analyse.";
+  else if (anf.includes("github") && (anf.includes("sign in") || anf.includes("anmelden") || anf.includes("login"))) grund = "Das ist die GitHub-Anmeldeseite statt der Datei – im Browser bei GitHub anmelden und neu herunterladen.";
+  else if (anf.includes("<html") || anf.includes("<!doctype")) grund = "Das ist eine Webseite, aber keine Schlag-Ansicht.";
+  else if (/\.(mp4|mov|jpg|jpeg|png)$/.test(n)) grund = "Das ist ein Video/Bild. Die Analyse daraus macht der PC; öffnen lässt sich hier nur die fertige .ttschlag-Datei.";
+  return `${grund}<br><br><span style="font-size:12px;opacity:.7">Datei: ${(f.name || "?").replace(/</g, "&lt;")} · ${f.groesse != null ? Math.round(f.groesse / 1024) + " KB" : text.length + " Zeichen"}</span>`;
+}
 function dialog(titel, text) { const d = document.createElement("div"); d.className = "bald-dialog";
   d.innerHTML = `<div><h3>${titel}</h3><p>${text}</p><button class="knopf primaer">OK</button></div>`;
   d.onclick = e => { if (e.target === d || e.target.tagName === "BUTTON") d.remove(); }; document.body.appendChild(d); }
@@ -399,17 +426,20 @@ async function zeigeListe() {
 // ---------------------------------------------------------------- Datei öffnen
 async function oeffneDatei(file) {
   const text = await file.text();
+  window._letzteDatei = { name: file.name, groesse: file.size };
   oeffneText(text, file.name.replace(/\.(ttschlag|json)$/i, ""), true);
 }
 function oeffneText(text, name, merken) {
   let d;
   try { d = JSON.parse(text); } catch {
     // 14.11.: auch die Teilen-HTML (Schlag-Ansicht_….html) annehmen – die Analyse steckt darin
-    const m = "const EINGEBETTET = ", i = text.indexOf(m), j = text.indexOf(";   // bei einer Einzeldatei", i);
-    try { d = i >= 0 && j > i ? JSON.parse(text.slice(i + m.length, j)) : null; } catch { d = null; }
-    if (!d) { alert("Diese Datei ist keine TT-Technik-Analyse. Bitte die .ttschlag-Datei (oder Schlag-Ansicht_….html) wählen. Falls der Download aus GitHub kam: im Browser angemeldet sein, sonst lädt er eine Anmeldeseite statt der Datei."); return; }
+    const m = "const EINGEBETTET = ", i = text.indexOf(m);
+    let j = text.indexOf(";   // bei einer Einzeldatei", i);
+    if (i >= 0 && j < 0) j = text.indexOf(String.fromCharCode(10), i);   // Fallback: Zeilenende
+    try { d = i >= 0 && j > i ? JSON.parse(text.slice(i + m.length, j).trim().replace(/;$/, "")) : null; } catch { d = null; }
+    if (!d) { dialog("Datei passt nicht", dateiDiagnose(text)); return; }
   }
-  if (!d || !d.schlaege) { alert("Diese Datei ist keine TT-Technik-Analyse."); return; }
+  if (!d || !d.schlaege) { dialog("Datei passt nicht", dateiDiagnose(text)); return; }
   if (merken) speichere({ id: name + "|" + d.titel, name, titel: d.titel, anzahl: d.schlaege.length, zeit: Date.now(), text });
   starteAnsicht(d, name);
 }
