@@ -186,20 +186,20 @@
   <div class="bereich"><h2>Trainingsmodus · 3D-Analyse</h2><div class="kacheln2">
     <button class="funktion" data-aktion="oeffnen"><div class="sym">📂</div><b>Analyse öffnen</b><span>.ttschlag-Datei vom Trainer</span></button>
     <button class="funktion versteckt" id="demoKnopf" data-aktion="demo"><div class="sym">🏓</div><b>Demo ansehen</b><span>5 Vorhand-Topspins mit Ball &amp; Schläger</span></button>
-    <button class="funktion bald" data-bald="Lege zwei Analysen nebeneinander und sieh, was sich verbessert hat – z. B. Ellbogen beim Ausholen 118° → 135°."><div class="sym">📈</div><b>Vorher / Nachher</b><span>Fortschritt sichtbar machen</span></button>
+    <button class="funktion" data-aktion="vergleich"><div class="sym">📈</div><b>Vorher / Nachher</b><span>Zwei Analysen vergleichen</span></button>
     <button class="funktion bald" data-bald="Rückhand-Topspin, Schupf, Block und Flip – mit eigenen Leitbild-Zielwerten."><div class="sym">🔄</div><b>Weitere Schlagarten</b><span>Rückhand, Schupf, Block …</span></button>
   </div></div>
   <div class="bereich"><h2>Spielmodus · Coaching im Match</h2><div class="kacheln2">
-    <button class="funktion bald" data-bald="Handy seitlich ans Netz stellen: Die App filmt in Zeitlupe, wertet jeden Schlag sofort aus und verwirft das Video wieder."><div class="sym">🎥</div><b>Live-Coaching</b><span>1 Handy, Tipps zwischen den Punkten</span></button>
+    <button class="funktion bald" id="liveKnopf" data-bald="Handy seitlich ans Netz stellen: Die App filmt, wertet jeden Schlag sofort aus und verwirft das Bild wieder. In der Android-App bereits verfügbar."><div class="sym">🎥</div><b>Live-Coaching</b><span>1 Handy, Tipp nach jedem Schlag</span></button>
     <button class="funktion bald" data-bald="Die App erkennt die Plattenecken und sagt dir, ob die Kamera richtig steht – weiter weg, höher oder gedreht."><div class="sym">📐</div><b>Kamera-Aufbauhilfe</b><span>Steht die Kamera richtig?</span></button>
     <button class="funktion bald" data-bald="Wohin spielt der Gegner Fehler? Welche Bälle bringen ihn in Probleme? Statistik aus dem Ballflug."><div class="sym">🎯</div><b>Schwächen des Gegners</b><span>Platzierung &amp; Fehler</span></button>
-    <button class="funktion bald" data-bald="Nach jedem Satz: dein Hauptpunkt, Trefferquote und was beim Gegner auffiel."><div class="sym">📊</div><b>Satzauswertung</b><span>Zusammenfassung nach dem Satz</span></button>
+    <button class="funktion bald" id="satzKnopf" data-bald="Nach jedem Satz: dein Hauptpunkt und wie viele Schläge im Zielbereich waren. In der Android-App im Live-Coaching enthalten."><div class="sym">📊</div><b>Satzauswertung</b><span>Teil des Live-Coachings</span></button>
   </div></div>
   <div class="bereich"><h2>Einstellungen &amp; Info</h2><div class="kacheln2">
     <button class="funktion" data-aktion="thema"><div class="sym">◐</div><b>Hell / Dunkel</b><span>Darstellung wechseln</span></button>
     <button class="funktion" data-aktion="hilfe"><div class="sym">❓</div><b>So funktioniert's</b><span>3D, Zeitlupe, Hauptpunkt</span></button>
-    <button class="funktion bald" data-bald="Stell ein, welcher Belag bei dir auf der Vorhand ist – die 3D-Ansicht färbt den Schläger passend."><div class="sym">🎨</div><b>Belagfarbe Vorhand</b><span>Rot oder schwarz</span></button>
-    <button class="funktion bald" data-bald="Deine Analysen bleiben auf deinem Gerät. Videos im Spielmodus werden nach der Auswertung gelöscht."><div class="sym">🔒</div><b>Datenschutz &amp; Über</b><span>Was mit deinen Daten passiert</span></button>
+    <button class="funktion" data-aktion="belag"><div class="sym">🎨</div><b>Belagfarbe Vorhand</b><span id="belagText">Rot</span></button>
+    <button class="funktion" data-aktion="info"><div class="sym">🔒</div><b>Datenschutz &amp; Über</b><span>Was mit deinen Daten passiert</span></button>
   </div></div>
 </section>
 
@@ -310,6 +310,11 @@ document.querySelectorAll(".funktion").forEach(k => k.onclick = () => {
   if (a === "oeffnen") $("oeffnen").click();
   else if (a === "thema") $("thema").click();
   else if (a === "demo") ladeDemo();
+  else if (a === "vergleich") vergleichWaehlen();
+  else if (a === "belag") { const neu = belagVorhand() === "rot" ? "schwarz" : "rot";
+    try { localStorage.setItem("belag_vorhand", neu); } catch {} zeigeBelag();
+    dialog("Belagfarbe Vorhand: " + (neu === "rot" ? "Rot" : "Schwarz"), "Die 3D-Ansicht färbt die Vorhandseite deines Schlägers jetzt " + (neu === "rot" ? "rot" : "schwarz") + ". Nochmal antippen zum Wechseln."); }
+  else if (a === "info") dialog("Datenschutz & Über", "Deine Analysen bleiben auf deinem Gerät – es wird nichts hochgeladen. Im Live-Coaching wird jedes Kamerabild sofort ausgewertet und verworfen, es entsteht kein Video. Analysen von anderen Personen nur mit deren Einverständnis teilen.<br><br>TT Technik · Version 0.4 · 3D-Technikanalyse nach dem Leitbild. Skelett im Live-Coaching: MediaPipe (Apache-2.0), 3D-Darstellung: three.js (MIT).");
   else if (a === "hilfe") { const d = document.createElement("div"); d.className = "bald-dialog";
     d.innerHTML = `<div><h3>So funktioniert's</h3><p>Analyse öffnen → Schlag oben wählen → ▶ für Zeitlupe. Mit dem Finger drehst du das 3D-Modell, mit zwei Fingern zoomst du. Der Hauptpunkt zeigt, was du als Nächstes verbessern solltest.</p><button class="knopf primaer">Los geht's</button></div>`;
     d.onclick = e => { if (e.target === d || e.target.tagName === "BUTTON") d.remove(); }; document.body.appendChild(d); }
@@ -319,10 +324,63 @@ window.oeffneGeteilt = async url => {
   try { const r = await fetch(url); oeffneText(await r.text(), "Geteilte Analyse", true); }
   catch (e) { alert("Die geteilte Datei konnte nicht gelesen werden."); }
 };
+function dialog(titel, text) { const d = document.createElement("div"); d.className = "bald-dialog";
+  d.innerHTML = `<div><h3>${titel}</h3><p>${text}</p><button class="knopf primaer">OK</button></div>`;
+  d.onclick = e => { if (e.target === d || e.target.tagName === "BUTTON") d.remove(); }; document.body.appendChild(d); }
+function belagVorhand() { try { return localStorage.getItem("belag_vorhand") || "rot"; } catch { return "rot"; } }
+function zeigeBelag() { const t = $("belagText"); if (t) t.textContent = belagVorhand() === "rot" ? "Rot (antippen: Schwarz)" : "Schwarz (antippen: Rot)"; }
+zeigeBelag();
+// ---------------------------------------------------------------- Vorher / Nachher
+async function vergleichWaehlen() {
+  const l = await alle();
+  if (l.length < 2) { dialog("Vorher / Nachher", "Öffne zuerst zwei Analysen (z. B. von zwei Trainingstagen) – sie erscheinen dann unter „Zuletzt geöffnet“ und lassen sich hier vergleichen."); return; }
+  const d = document.createElement("div"); d.className = "bald-dialog";
+  const opt = l.map((e, i) => `<label style="display:block;margin:6px 0"><input type="checkbox" value="${i}"> ${e.name.replace(/</g, "&lt;")} <span style="color:var(--leise)">· ${e.titel}</span></label>`).join("");
+  d.innerHTML = `<div><h3>Zwei Analysen wählen</h3><p>Zuerst die ältere (vorher), dann die neuere (nachher).</p>${opt}<div style="margin-top:12px"><button class="knopf primaer" id="vglLos">Vergleichen</button></div></div>`;
+  d.onclick = e => { if (e.target === d) d.remove(); };
+  document.body.appendChild(d);
+  const reihenfolge = [];
+  d.querySelectorAll("input").forEach(c => c.onchange = () => { const i = +c.value;
+    if (c.checked) reihenfolge.push(i); else reihenfolge.splice(reihenfolge.indexOf(i), 1); });
+  d.querySelector("#vglLos").onclick = () => { if (reihenfolge.length !== 2) { alert("Bitte genau zwei wählen."); return; }
+    d.remove(); zeigeVergleich(l[reihenfolge[0]], l[reihenfolge[1]]); };
+}
+function mediane(eintrag) {
+  const d = JSON.parse(eintrag.text), w = {};
+  for (const s of d.schlaege) for (const z of s.zeilen || []) {
+    if (typeof z.wert !== "number") continue;
+    (w[z.k] ||= { name: z.name, einheit: z.einheit, bereich: z.bereich, werte: [] }).werte.push(z.wert);
+    if (z.bereich) w[z.k].bereich = z.bereich;
+  }
+  for (const k in w) { const v = w[k].werte.sort((a, b) => a - b); w[k].median = v[Math.floor(v.length / 2)]; }
+  return { w, n: d.schlaege.length };
+}
+function zeigeVergleich(a, b) {
+  const A = mediane(a), B = mediane(b);
+  const abst = (x, r) => !r ? null : x < r[0] ? r[0] - x : x > r[1] ? x - r[1] : 0;
+  let zeilen = "";
+  for (const k of Object.keys(A.w)) { if (!B.w[k]) continue;
+    const x = A.w[k], y = B.w[k], r = y.bereich || x.bereich;
+    const da = abst(x.median, r), db = abst(y.median, r);
+    const sym = da == null ? "" : db < da - 1e-6 ? "✅ besser" : db > da + 1e-6 ? "⚠️ weiter weg" : (db === 0 ? "✅ im Ziel" : "–");
+    const f = v => Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(2);
+    zeilen += `<tr><td>${x.name}</td><td>${f(x.median)}</td><td>${f(y.median)}</td><td>${r ? f(r[0]) + "–" + f(r[1]) : ""} ${x.einheit || ""}</td><td>${sym}</td></tr>`;
+  }
+  const d = document.createElement("div"); d.className = "bald-dialog";
+  d.innerHTML = `<div style="max-width:720px;max-height:85vh;overflow:auto"><h3>Vorher / Nachher</h3>
+    <p><b>Vorher:</b> ${a.name} (${A.n} Schläge) · <b>Nachher:</b> ${b.name} (${B.n} Schläge) – jeweils Median.</p>
+    <table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="text-align:left;color:var(--leise)"><th>Messwert</th><th>vorher</th><th>nachher</th><th>Ziel</th><th></th></tr>${zeilen}</table>
+    <p style="margin-top:10px">Zielbereiche = Startwerte nach dem Leitbild – mit dem Trainer prüfen.</p><button class="knopf primaer">Schließen</button></div>`;
+  d.onclick = e => { if (e.target === d || e.target.tagName === "BUTTON") d.remove(); };
+  document.body.appendChild(d);
+}
 async function ladeDemo() {
   try { const r = await fetch("demo.ttschlag"); if (!r.ok) throw 0; oeffneText(await r.text(), "Demo – Timo, 5 Topspins", false); }
   catch { alert("Die Demo ist in dieser Version nicht enthalten."); }
 }
+fetch("spiel.html", { method: "HEAD" }).then(r => { if (r.ok) { const k = $("liveKnopf"); k.classList.remove("bald");
+  delete k.dataset.bald; k.onclick = () => location.href = "spiel.html";
+  const z = $("satzKnopf"); z.classList.remove("bald"); delete z.dataset.bald; z.onclick = () => location.href = "spiel.html"; } }).catch(() => {});
 fetch("demo.ttschlag", { method: "HEAD" }).then(r => { if (r.ok) $("demoKnopf").classList.remove("versteckt"); }).catch(() => {});
 
 async function zeigeListe() {
@@ -445,8 +503,9 @@ function baueSchlaeger() {
       new THREE.MeshStandardMaterial({ color: farbe, roughness: .9 }));
     m.scale.set(.985, .985, 1); m.position.set(0, SCHL.lang * .0075, z); if (dreh) m.rotation.y = Math.PI; return m;
   };
-  g.add(belag(0xd21f26, SCHL.holz / 2, false));                 // vorn rot
-  g.add(belag(0x151515, -SCHL.holz / 2, true));                 // hinten schwarz
+  const rotVorn = (() => { try { return (localStorage.getItem("belag_vorhand") || "rot") === "rot"; } catch { return true; } })();
+  g.add(belag(rotVorn ? 0xd21f26 : 0x151515, SCHL.holz / 2, false));   // Vorhandseite (Einstellung)
+  g.add(belag(rotVorn ? 0x151515 : 0xd21f26, -SCHL.holz / 2, true));   // Rückhandseite
   const gs = new THREE.Shape();                                 // Griff: leicht ausgestellt (Flared)
   gs.moveTo(-.013, .015); gs.lineTo(.013, .015); gs.lineTo(.0145, -SCHL.griffLang + .02);
   gs.quadraticCurveTo(.017, -SCHL.griffLang, .0, -SCHL.griffLang); gs.quadraticCurveTo(-.017, -SCHL.griffLang, -.0145, -SCHL.griffLang + .02);
