@@ -405,10 +405,13 @@ async function ladeDemo() {
   try { const r = await fetch("demo.ttschlag"); if (!r.ok) throw 0; oeffneText(await r.text(), "Demo – Timo, 5 Topspins", false); }
   catch { alert("Die Demo ist in dieser Version nicht enthalten."); }
 }
-fetch("spiel.html", { method: "HEAD" }).then(r => { if (r.ok) { const k = $("liveKnopf"); k.classList.remove("bald");
+// iPhone/iPad: unbekannte Endung .ttschlag wäre im Dateifenster grau → dort alle Dateien zulassen (Inhalt wird ohnehin geprüft)
+if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) $("datei").removeAttribute("accept");
+const NATIV = !!window.Capacitor?.isNativePlatform?.();   // Android-App: Live-Coaching + Demo sind eingebaut
+fetch("spiel.html").catch(() => ({ ok: false })).then(r => { if (r.ok || NATIV) { const k = $("liveKnopf"); k.classList.remove("bald");
   delete k.dataset.bald; k.onclick = () => location.href = "spiel.html";
   const z = $("satzKnopf"); z.classList.remove("bald"); delete z.dataset.bald; z.onclick = () => location.href = "spiel.html"; } }).catch(() => {});
-fetch("demo.ttschlag", { method: "HEAD" }).then(r => { if (r.ok) $("demoKnopf").classList.remove("versteckt"); }).catch(() => {});
+fetch("demo.ttschlag").catch(() => ({ ok: false })).then(r => { if (r.ok || NATIV) $("demoKnopf").classList.remove("versteckt"); }).catch(() => {});
 
 async function zeigeListe() {
   const l = await alle();
