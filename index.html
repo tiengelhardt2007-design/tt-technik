@@ -314,6 +314,11 @@ document.querySelectorAll(".funktion").forEach(k => k.onclick = () => {
     d.innerHTML = `<div><h3>So funktioniert's</h3><p>Analyse öffnen → Schlag oben wählen → ▶ für Zeitlupe. Mit dem Finger drehst du das 3D-Modell, mit zwei Fingern zoomst du. Der Hauptpunkt zeigt, was du als Nächstes verbessern solltest.</p><button class="knopf primaer">Los geht's</button></div>`;
     d.onclick = e => { if (e.target === d || e.target.tagName === "BUTTON") d.remove(); }; document.body.appendChild(d); }
 });
+// Android-App: Datei kam per „Öffnen mit“/„Teilen“ (MainActivity kopiert sie und ruft das hier auf)
+window.oeffneGeteilt = async url => {
+  try { const r = await fetch(url); oeffneText(await r.text(), "Geteilte Analyse", true); }
+  catch (e) { alert("Die geteilte Datei konnte nicht gelesen werden."); }
+};
 async function ladeDemo() {
   try { const r = await fetch("demo.ttschlag"); if (!r.ok) throw 0; oeffneText(await r.text(), "Demo – Timo, 5 Topspins", false); }
   catch { alert("Die Demo ist in dieser Version nicht enthalten."); }
