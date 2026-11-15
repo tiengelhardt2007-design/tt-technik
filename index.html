@@ -157,6 +157,7 @@
   }
   @media (min-width: 921px) { .nur-handy { display:none; } }
   @media (max-width: 920px) { #videokarte { display:none; } }
+  .bereich-info { color:var(--leise); font-size:13px; margin:-4px 0 10px; }
 </style>
 </head>
 <body data-tab="3d">
@@ -183,23 +184,25 @@
     <small>oder Datei hierher ziehen · Dateien bleiben auf deinem Gerät</small>
   </div>
   <div class="liste" id="liste"></div>
-  <div class="bereich"><h2>Trainingsmodus · 3D-Analyse</h2><div class="kacheln2">
+  <div class="bereich"><h2>3D-Analyse · Training mit 3 Kameras</h2><p class="bereich-info">Filmen, am PC auswerten, Analyse als Datei ansehen. Unabhängig vom Live-Coaching.</p><div class="kacheln2">
     <button class="funktion" data-aktion="oeffnen"><div class="sym">📂</div><b>Analyse öffnen</b><span>.ttschlag-Datei vom Trainer</span></button>
     <button class="funktion versteckt" id="demoKnopf" data-aktion="demo"><div class="sym">🏓</div><b>Demo ansehen</b><span>5 Vorhand-Topspins mit Ball &amp; Schläger</span></button>
+    <button class="funktion" data-aktion="sammeln"><div class="sym">📡</div><b>Aufnahmen sammeln</b><span>3 Handys → Hauptgerät → PC</span></button>
     <button class="funktion" data-aktion="vergleich"><div class="sym">📈</div><b>Vorher / Nachher</b><span>Zwei Analysen vergleichen</span></button>
+    <button class="funktion" data-aktion="kamera"><div class="sym">📷</div><b>Kamera prüfen</b><span>Filmt dieses Handy 240 fps für 3D?</span></button>
     <button class="funktion bald" data-bald="Rückhand-Topspin, Schupf, Block und Flip – mit eigenen Leitbild-Zielwerten."><div class="sym">🔄</div><b>Weitere Schlagarten</b><span>Rückhand, Schupf, Block …</span></button>
   </div></div>
-  <div class="bereich"><h2>Spielmodus · Coaching im Match</h2><div class="kacheln2">
+  <div class="bereich"><h2>Live-Coaching · 1 Handy im Spiel</h2><p class="bereich-info">Alles läuft direkt auf dem Handy, kein Video, kein PC. Unabhängig von der 3D-Analyse.</p><div class="kacheln2">
     <button class="funktion bald" id="liveKnopf" data-bald="Handy seitlich ans Netz stellen: Die App filmt, wertet jeden Schlag sofort aus und verwirft das Bild wieder. In der Android-App bereits verfügbar."><div class="sym">🎥</div><b>Live-Coaching</b><span>1 Handy, Tipp nach jedem Schlag</span></button>
     <button class="funktion bald" data-bald="Die App erkennt die Plattenecken und sagt dir, ob die Kamera richtig steht – weiter weg, höher oder gedreht."><div class="sym">📐</div><b>Kamera-Aufbauhilfe</b><span>Steht die Kamera richtig?</span></button>
     <button class="funktion bald" data-bald="Wohin spielt der Gegner Fehler? Welche Bälle bringen ihn in Probleme? Statistik aus dem Ballflug."><div class="sym">🎯</div><b>Schwächen des Gegners</b><span>Platzierung &amp; Fehler</span></button>
     <button class="funktion bald" id="satzKnopf" data-bald="Nach jedem Satz: dein Hauptpunkt und wie viele Schläge im Zielbereich waren. In der Android-App im Live-Coaching enthalten."><div class="sym">📊</div><b>Satzauswertung</b><span>Teil des Live-Coachings</span></button>
+    <button class="funktion" data-aktion="tempo"><div class="sym">⚡</div><b>Geschwindigkeitstest</b><span>Schafft dieses Handy die Live-KI?</span></button>
   </div></div>
   <div class="bereich"><h2>Einstellungen &amp; Info</h2><div class="kacheln2">
     <button class="funktion" data-aktion="thema"><div class="sym">◐</div><b>Hell / Dunkel</b><span>Darstellung wechseln</span></button>
     <button class="funktion" data-aktion="hilfe"><div class="sym">❓</div><b>So funktioniert's</b><span>3D, Zeitlupe, Hauptpunkt</span></button>
     <button class="funktion" data-aktion="belag"><div class="sym">🎨</div><b>Belagfarbe Vorhand</b><span id="belagText">Rot</span></button>
-    <button class="funktion" data-aktion="kamera"><div class="sym">📷</div><b>Kamera prüfen</b><span>Zeitlupe &amp; Weitwinkel dieses Handys</span></button>
     <button class="funktion" data-aktion="info"><div class="sym">🔒</div><b>Datenschutz &amp; Über</b><span>Was mit deinen Daten passiert</span></button>
   </div></div>
 </section>
@@ -315,8 +318,11 @@ document.querySelectorAll(".funktion").forEach(k => k.onclick = () => {
   else if (a === "belag") { const neu = belagVorhand() === "rot" ? "schwarz" : "rot";
     try { localStorage.setItem("belag_vorhand", neu); } catch {} zeigeBelag();
     dialog("Belagfarbe Vorhand: " + (neu === "rot" ? "Rot" : "Schwarz"), "Die 3D-Ansicht färbt die Vorhandseite deines Schlägers jetzt " + (neu === "rot" ? "rot" : "schwarz") + ". Nochmal antippen zum Wechseln."); }
-  else if (a === "info") dialog("Datenschutz & Über", "Deine Analysen bleiben auf deinem Gerät – es wird nichts hochgeladen. Im Live-Coaching wird jedes Kamerabild sofort ausgewertet und verworfen, es entsteht kein Video. Analysen von anderen Personen nur mit deren Einverständnis teilen.<br><br>TT Technik · Version 0.6 · 3D-Technikanalyse nach dem Leitbild. Skelett im Live-Coaching: MediaPipe (Apache-2.0), 3D-Darstellung: three.js (MIT).");
+  else if (a === "info") dialog("Datenschutz & Über", "Deine Analysen bleiben auf deinem Gerät – es wird nichts hochgeladen. Im Live-Coaching wird jedes Kamerabild sofort ausgewertet und verworfen, es entsteht kein Video. Analysen von anderen Personen nur mit deren Einverständnis teilen.<br><br>TT Technik · Version 0.8.1 · 3D-Technikanalyse nach dem Leitbild. Skelett im Live-Coaching: MediaPipe (Apache-2.0), 3D-Darstellung: three.js (MIT).");
   else if (a === "kamera") kameraPruefen();
+  else if (a === "tempo") geschwindigkeitstest();
+  else if (a === "sammeln") { if (window.Capacitor?.isNativePlatform?.()) location.href = "verbinden.html";
+    else dialog("Aufnahmen sammeln", "Das geht nur in der Android-App TT Technik: Die Kamera-Handys schicken ihre Videos direkt an ein Hauptgerät, das sie gesammelt an den PC gibt."); }
   else if (a === "hilfe") { const d = document.createElement("div"); d.className = "bald-dialog";
     d.innerHTML = `<div><h3>So funktioniert's</h3><p>Analyse öffnen → Schlag oben wählen → ▶ für Zeitlupe. Mit dem Finger drehst du das 3D-Modell, mit zwei Fingern zoomst du. Der Hauptpunkt zeigt, was du als Nächstes verbessern solltest.</p><button class="knopf primaer">Los geht's</button></div>`;
     d.onclick = e => { if (e.target === d || e.target.tagName === "BUTTON") d.remove(); }; document.body.appendChild(d); }
@@ -340,6 +346,27 @@ async function kameraPruefen() {
     dialog("Kamera prüfen – " + r.geraet, `<ul style="text-align:left;padding-left:18px">${hinten.map(zeile).join("") || "<li>keine Rückkamera gefunden</li>"}</ul><p><b>${fazit}</b></p><p style="font-size:12px;opacity:.7">Android ${r.android}. Bitte Bildschirmfoto an Timo/Claude schicken.</p>`);
   } catch (e) { dialog("Kamera prüfen", "Fehler: " + e); }
 }
+// Geschwindigkeitstest (nur Android-App, KiPlugin.java): die Handy-KIs (TFLite) auf CPU und GPU messen
+async function geschwindigkeitstest() {
+  const C = window.Capacitor, K = C && (C.Plugins?.Ki || (C.registerPlugin && C.registerPlugin("Ki")));
+  if (!K || !C.isNativePlatform?.()) { dialog("Geschwindigkeitstest", "Das geht nur in der Android-App TT Technik."); return; }
+  const modelle = [["ball_handy_n", "Ball"], ["schlaeger_handy_n", "Schläger"]];
+  const d = dialog("Geschwindigkeitstest", "Messe … (ca. 1 Minute, Handy nicht sperren)"), p = d.querySelector("p");
+  const zeilen = []; let geraet = "";
+  const ms = v => v == null ? "–" : (v < 10 ? v.toFixed(1) : Math.round(v)) + " ms";
+  for (const [m, name] of modelle) {
+    p.innerHTML = zeilen.join("") + `<p>Messe ${name} …</p>`;
+    try {
+      const r = await K.messen({ modell: m, laeufe: 15 }); geraet = r.geraet;
+      const best = Math.min(r.cpu_ms ?? 1e9, r.gpu_ms ?? 1e9), wo = (r.gpu_ms ?? 1e9) < (r.cpu_ms ?? 1e9) ? "GPU" : "CPU";
+      const minute = 14400 * best / 60000;   // 1 Minute 240-fps-Video
+      zeilen.push(`<li><b>${name}</b> (${r.eingabe}): CPU ${ms(r.cpu_ms)} · GPU ${ms(r.gpu_ms)}${r.gpu_fehler ? " <span style='opacity:.6'>(GPU geht nicht)</span>" : ""}<br>` +
+        `→ live bis <b>${Math.floor(1000 / best)} Bilder/s</b> (${wo}) · 1 min 240-fps-Video in ca. <b>${minute < 1 ? "<1" : minute.toFixed(0)} min</b></li>`);
+    } catch (e) { zeilen.push(`<li><b>${name}</b>: Fehler – ${e.message || e}</li>`); }
+  }
+  d.querySelector("h3").textContent = "Geschwindigkeitstest – " + geraet;
+  p.innerHTML = `<ul style="text-align:left;padding-left:18px">${zeilen.join("")}</ul><span style="font-size:12px;opacity:.7">Bitte Bildschirmfoto an Timo/Claude schicken.</span>`;
+}
 // Was kam da eigentlich an? (15.11.: Meldung „keine Analyse“ ohne Hinweis auf die Ursache)
 function dateiDiagnose(text) {
   const f = window._letzteDatei || {}, n = (f.name || "").toLowerCase(), anf = text.slice(0, 400).toLowerCase();
@@ -353,7 +380,7 @@ function dateiDiagnose(text) {
 }
 function dialog(titel, text) { const d = document.createElement("div"); d.className = "bald-dialog";
   d.innerHTML = `<div><h3>${titel}</h3><p>${text}</p><button class="knopf primaer">OK</button></div>`;
-  d.onclick = e => { if (e.target === d || e.target.tagName === "BUTTON") d.remove(); }; document.body.appendChild(d); }
+  d.onclick = e => { if (e.target === d || e.target.tagName === "BUTTON") d.remove(); }; document.body.appendChild(d); return d; }
 function belagVorhand() { try { return localStorage.getItem("belag_vorhand") || "rot"; } catch { return "rot"; } }
 function zeigeBelag() { const t = $("belagText"); if (t) t.textContent = belagVorhand() === "rot" ? "Rot (antippen: Schwarz)" : "Schwarz (antippen: Rot)"; }
 zeigeBelag();
