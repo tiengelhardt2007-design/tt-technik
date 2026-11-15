@@ -65,6 +65,21 @@
   .merkmale div { background:var(--flaeche); border:1px solid var(--linie); border-radius:12px; padding:14px; }
   .merkmale b { display:block; margin-bottom:2px; } .merkmale span { color:var(--leise); font-size:13px; }
 
+  .bereich { margin-top:30px; }
+  .bereich h2 { font-size:13px; text-transform:uppercase; letter-spacing:1.2px; color:var(--leise); margin:0 0 10px; }
+  .kacheln2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px; }
+  .funktion { position:relative; text-align:left; background:var(--flaeche); border:1px solid var(--linie); border-radius:14px;
+    padding:14px 14px 12px; cursor:pointer; color:inherit; font:inherit; min-height:92px; transition:.15s; }
+  .funktion:hover { border-color:var(--akzent); transform:translateY(-1px); }
+  .funktion .sym { font-size:22px; line-height:1; } .funktion b { display:block; margin:8px 0 2px; }
+  .funktion span { color:var(--leise); font-size:12.5px; }
+  .funktion.bald { opacity:.72; } .funktion.bald::after { content:"Coming soon"; position:absolute; top:10px; right:10px;
+    font-size:10.5px; font-weight:700; letter-spacing:.3px; padding:3px 7px; border-radius:20px; color:#fff;
+    background:linear-gradient(90deg, #ff8a00, #e52e71); }
+  .bald-dialog { position:fixed; inset:0; z-index:50; display:grid; place-items:center; background:rgba(0,0,0,.55); padding:16px; }
+  .bald-dialog > div { max-width:380px; background:var(--flaeche); border:1px solid var(--linie); border-radius:16px; padding:22px; }
+  .bald-dialog h3 { margin:0 0 8px; } .bald-dialog p { color:var(--leise); margin:0 0 16px; }
+
   /* ---------- Analyse */
   #ansicht { padding:12px 16px 24px; max-width:1500px; margin:0 auto; }
   /* 14.11.: am Handy war die Seite breiter als der Bildschirm (Grid/Flex-Kinder mit min-width:auto) */
@@ -168,11 +183,24 @@
     <small>oder Datei hierher ziehen · Dateien bleiben auf deinem Gerät</small>
   </div>
   <div class="liste" id="liste"></div>
-  <div class="merkmale">
-    <div><b>3D von allen Seiten</b><span>Drehen, zoomen, Zeitlupe bis 0,1×</span></div>
-    <div><b>Ein Hauptpunkt</b><span>Was du als Nächstes verbessern solltest – in Trainersprache</span></div>
-    <div><b>Ball & Schläger</b><span>Aufprall, Treffpunkt, Ballgeschwindigkeit</span></div>
-  </div>
+  <div class="bereich"><h2>Trainingsmodus · 3D-Analyse</h2><div class="kacheln2">
+    <button class="funktion" data-aktion="oeffnen"><div class="sym">📂</div><b>Analyse öffnen</b><span>.ttschlag-Datei vom Trainer</span></button>
+    <button class="funktion versteckt" id="demoKnopf" data-aktion="demo"><div class="sym">🏓</div><b>Demo ansehen</b><span>5 Vorhand-Topspins mit Ball &amp; Schläger</span></button>
+    <button class="funktion bald" data-bald="Lege zwei Analysen nebeneinander und sieh, was sich verbessert hat – z. B. Ellbogen beim Ausholen 118° → 135°."><div class="sym">📈</div><b>Vorher / Nachher</b><span>Fortschritt sichtbar machen</span></button>
+    <button class="funktion bald" data-bald="Rückhand-Topspin, Schupf, Block und Flip – mit eigenen Leitbild-Zielwerten."><div class="sym">🔄</div><b>Weitere Schlagarten</b><span>Rückhand, Schupf, Block …</span></button>
+  </div></div>
+  <div class="bereich"><h2>Spielmodus · Coaching im Match</h2><div class="kacheln2">
+    <button class="funktion bald" data-bald="Handy seitlich ans Netz stellen: Die App filmt in Zeitlupe, wertet jeden Schlag sofort aus und verwirft das Video wieder."><div class="sym">🎥</div><b>Live-Coaching</b><span>1 Handy, Tipps zwischen den Punkten</span></button>
+    <button class="funktion bald" data-bald="Die App erkennt die Plattenecken und sagt dir, ob die Kamera richtig steht – weiter weg, höher oder gedreht."><div class="sym">📐</div><b>Kamera-Aufbauhilfe</b><span>Steht die Kamera richtig?</span></button>
+    <button class="funktion bald" data-bald="Wohin spielt der Gegner Fehler? Welche Bälle bringen ihn in Probleme? Statistik aus dem Ballflug."><div class="sym">🎯</div><b>Schwächen des Gegners</b><span>Platzierung &amp; Fehler</span></button>
+    <button class="funktion bald" data-bald="Nach jedem Satz: dein Hauptpunkt, Trefferquote und was beim Gegner auffiel."><div class="sym">📊</div><b>Satzauswertung</b><span>Zusammenfassung nach dem Satz</span></button>
+  </div></div>
+  <div class="bereich"><h2>Einstellungen &amp; Info</h2><div class="kacheln2">
+    <button class="funktion" data-aktion="thema"><div class="sym">◐</div><b>Hell / Dunkel</b><span>Darstellung wechseln</span></button>
+    <button class="funktion" data-aktion="hilfe"><div class="sym">❓</div><b>So funktioniert's</b><span>3D, Zeitlupe, Hauptpunkt</span></button>
+    <button class="funktion bald" data-bald="Stell ein, welcher Belag bei dir auf der Vorhand ist – die 3D-Ansicht färbt den Schläger passend."><div class="sym">🎨</div><b>Belagfarbe Vorhand</b><span>Rot oder schwarz</span></button>
+    <button class="funktion bald" data-bald="Deine Analysen bleiben auf deinem Gerät. Videos im Spielmodus werden nach der Auswertung gelöscht."><div class="sym">🔒</div><b>Datenschutz &amp; Über</b><span>Was mit deinen Daten passiert</span></button>
+  </div></div>
 </section>
 
 <!-- ================= Analyse ================= -->
@@ -270,6 +298,28 @@ async function loesche(id) {
   try { const db = await DB(); db.transaction("analysen", "readwrite").objectStore("analysen").delete(id); } catch {}
   zeigeListe();
 }
+// ---------------------------------------------------------------- Startseite: Funktionen + Coming soon
+document.querySelectorAll(".funktion").forEach(k => k.onclick = () => {
+  if (k.dataset.bald) {
+    const d = document.createElement("div"); d.className = "bald-dialog";
+    d.innerHTML = `<div><h3>${k.querySelector("b").textContent} – bald verfügbar</h3><p>${k.dataset.bald}</p><button class="knopf primaer">Verstanden</button></div>`;
+    d.onclick = e => { if (e.target === d || e.target.tagName === "BUTTON") d.remove(); };
+    document.body.appendChild(d); return;
+  }
+  const a = k.dataset.aktion;
+  if (a === "oeffnen") $("oeffnen").click();
+  else if (a === "thema") $("thema").click();
+  else if (a === "demo") ladeDemo();
+  else if (a === "hilfe") { const d = document.createElement("div"); d.className = "bald-dialog";
+    d.innerHTML = `<div><h3>So funktioniert's</h3><p>Analyse öffnen → Schlag oben wählen → ▶ für Zeitlupe. Mit dem Finger drehst du das 3D-Modell, mit zwei Fingern zoomst du. Der Hauptpunkt zeigt, was du als Nächstes verbessern solltest.</p><button class="knopf primaer">Los geht's</button></div>`;
+    d.onclick = e => { if (e.target === d || e.target.tagName === "BUTTON") d.remove(); }; document.body.appendChild(d); }
+});
+async function ladeDemo() {
+  try { const r = await fetch("demo.ttschlag"); if (!r.ok) throw 0; oeffneText(await r.text(), "Demo – Timo, 5 Topspins", false); }
+  catch { alert("Die Demo ist in dieser Version nicht enthalten."); }
+}
+fetch("demo.ttschlag", { method: "HEAD" }).then(r => { if (r.ok) $("demoKnopf").classList.remove("versteckt"); }).catch(() => {});
+
 async function zeigeListe() {
   const l = await alle();
   $("liste").innerHTML = l.length ? "<h2>Zuletzt geöffnet</h2>" : "";
