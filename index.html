@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1420">
-<title>TT Technik</title>
+<meta name="theme-color" content="#0c1724">
+<title>TT Coach 3D</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
   :root {
-    --bg:#0f1420; --flaeche:#161d2c; --flaeche2:#1d2639; --linie:#2a344a;
-    --text:#e8ecf4; --leise:#93a0b8; --akzent:#3d8bfd; --akzent2:#ff8a3d;
-    --gut:#2fbf71; --warn:#ff5d5d; --gelb:#f1c40f; --radius:14px;
-    --schatten:0 6px 24px rgba(0,0,0,.25);
+    --bg:#0c1724; --flaeche:#122030; --flaeche2:#192b3e; --linie:#24394f;
+    --text:#edf1f5; --leise:#8e9eb1; --akzent:#ff7a1a; --auf-akzent:#1c0f04; --akzent2:#ff7a1a; --blau:#4a95e8;
+    --ball:#ff7a1a; --gut:#3cc27f; --warn:#ff5b52; --gelb:#ffc93d; --radius:12px;
+    --schatten:none; --modus:dunkel;
   }
   :root[data-theme="light"] {
-    --bg:#f3f5f9; --flaeche:#ffffff; --flaeche2:#eef1f6; --linie:#dde3ec;
-    --text:#152033; --leise:#5d6b82; --schatten:0 4px 18px rgba(20,30,50,.08);
+    --bg:#f4f2ed; --flaeche:#ffffff; --flaeche2:#efebe3; --linie:#e1dbcf;
+    --text:#13202d; --leise:#5b6774; --blau:#1f63b5; --schatten:none; --modus:hell;
   }
   @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
-    --bg:#f3f5f9; --flaeche:#ffffff; --flaeche2:#eef1f6; --linie:#dde3ec;
-    --text:#152033; --leise:#5d6b82; --schatten:0 4px 18px rgba(20,30,50,.08); } }
+    --bg:#f4f2ed; --flaeche:#ffffff; --flaeche2:#efebe3; --linie:#e1dbcf;
+    --text:#13202d; --leise:#5b6774; --blau:#1f63b5; --schatten:none; --modus:hell; } }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html, body { margin:0; background:var(--bg); color:var(--text);
-    font:15px/1.5 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   button, select, input { font:inherit; color:inherit; }
   .versteckt { display:none !important; }
 
@@ -37,17 +37,18 @@
   .kopf .titel { color:var(--leise); font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; flex:1; }
   .knopf { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:40px; padding:0 14px;
     border-radius:10px; border:1px solid var(--linie); background:var(--flaeche); cursor:pointer; white-space:nowrap; }
-  .knopf:hover { border-color:var(--akzent); }
-  .knopf.primaer { background:var(--akzent); border-color:var(--akzent); color:#fff; font-weight:600; }
-  .knopf.rund { width:40px; padding:0; }
+  .knopf:hover { border-color:var(--leise); }
+  .knopf svg, .umschalter svg { width:20px; height:20px; flex:0 0 auto; }
+  .knopf.primaer { background:var(--akzent); border-color:var(--akzent); color:var(--auf-akzent); font-weight:700; }
+  .knopf.rund { width:40px; padding:0; } .knopf.rund svg { width:22px; height:22px; }
   .knopf.aktiv { background:color-mix(in srgb, var(--akzent) 18%, var(--flaeche)); border-color:var(--akzent); }
 
   /* ---------- Startseite */
   #start { max-width:880px; margin:0 auto; padding:32px 16px 48px; }
-  .held { text-align:center; padding:28px 8px 8px; }
-  .held h1 { font-size:clamp(26px, 5vw, 38px); margin:0 0 8px; letter-spacing:-.5px; }
-  .held p { color:var(--leise); margin:0 auto 24px; max-width:560px; }
-  .ablage { border:2px dashed var(--linie); border-radius:var(--radius); padding:28px 16px; text-align:center;
+  .held { padding:20px 2px 6px; }
+  .held h1 { font-size:clamp(24px, 5vw, 32px); margin:0 0 6px; letter-spacing:-.4px; font-weight:800; }
+  .held p { color:var(--leise); margin:0 0 20px; max-width:560px; }
+  .ablage { border:1px solid var(--linie); border-radius:var(--radius); padding:20px 16px; text-align:left;
     background:var(--flaeche); transition:.15s; }
   .ablage.ueber { border-color:var(--akzent); background:color-mix(in srgb, var(--akzent) 8%, var(--flaeche)); }
   .ablage .knopf.primaer { min-height:52px; padding:0 26px; font-size:16px; }
@@ -55,9 +56,9 @@
   .liste h2 { font-size:15px; color:var(--leise); font-weight:600; margin:32px 0 10px; }
   .eintrag { display:flex; align-items:center; gap:12px; padding:12px 14px; background:var(--flaeche);
     border:1px solid var(--linie); border-radius:12px; margin-bottom:8px; cursor:pointer; }
-  .eintrag:hover { border-color:var(--akzent); }
+  .eintrag:hover { border-color:var(--leise); }
   .eintrag .i { width:40px; height:40px; border-radius:10px; display:grid; place-items:center;
-    background:color-mix(in srgb, var(--akzent) 16%, transparent); color:var(--akzent); font-weight:700; }
+    background:var(--flaeche2); color:var(--ball); font-weight:700; }
   .eintrag .t { flex:1; min-width:0; } .eintrag .t b { display:block; }
   .eintrag .t span { color:var(--leise); font-size:13px; }
   .eintrag .weg { background:none; border:none; color:var(--leise); cursor:pointer; font-size:20px; padding:4px 8px; }
@@ -66,16 +67,19 @@
   .merkmale b { display:block; margin-bottom:2px; } .merkmale span { color:var(--leise); font-size:13px; }
 
   .bereich { margin-top:30px; }
-  .bereich h2 { font-size:13px; text-transform:uppercase; letter-spacing:1.2px; color:var(--leise); margin:0 0 10px; }
-  .kacheln2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px; }
-  .funktion { position:relative; text-align:left; background:var(--flaeche); border:1px solid var(--linie); border-radius:14px;
-    padding:14px 14px 12px; cursor:pointer; color:inherit; font:inherit; min-height:92px; transition:.15s; }
-  .funktion:hover { border-color:var(--akzent); transform:translateY(-1px); }
-  .funktion .sym { font-size:22px; line-height:1; } .funktion b { display:block; margin:8px 0 2px; }
-  .funktion span { color:var(--leise); font-size:12.5px; }
-  .funktion.bald { opacity:.72; } .funktion.bald::after { content:"Coming soon"; position:absolute; top:10px; right:10px;
-    font-size:10.5px; font-weight:700; letter-spacing:.3px; padding:3px 7px; border-radius:20px; color:#fff;
-    background:linear-gradient(90deg, #ff8a00, #e52e71); }
+  .bereich h2 { font-size:17px; font-weight:750; color:var(--text); margin:0 0 4px; display:flex; align-items:center; gap:8px; }
+  .bereich h2::before { content:""; width:4px; height:18px; border-radius:2px; background:var(--ball); }
+  .kacheln2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:8px; }
+  .funktion { position:relative; display:grid; grid-template-columns:42px 1fr; column-gap:12px; align-items:center; text-align:left;
+    background:var(--flaeche); border:1px solid var(--linie); border-radius:var(--radius); padding:12px 14px; cursor:pointer;
+    color:inherit; font:inherit; min-height:66px; transition:border-color .15s; }
+  .funktion:hover { border-color:var(--leise); }
+  .funktion .sym { grid-row:1 / 3; width:42px; height:42px; border-radius:10px; display:grid; place-items:center; background:var(--flaeche2); }
+  .funktion .sym svg { width:24px; height:24px; }
+  .funktion b { display:block; font-weight:650; } .funktion span { color:var(--leise); font-size:13px; }
+  .funktion.bald b, .funktion.bald .sym { opacity:.6; } .funktion.bald::after { content:"bald"; position:absolute; top:12px; right:12px;
+    font-size:11px; font-weight:600; padding:1px 8px; border-radius:6px; color:var(--leise); border:1px solid var(--linie); }
+  .startgross { display:block; width:100%; max-width:420px; margin:14px 0 0; padding:18px; font-size:1.15rem; border-radius:14px; }
   .bald-dialog { position:fixed; inset:0; z-index:50; display:grid; place-items:center; background:rgba(0,0,0,.55); padding:16px; }
   .bald-dialog > div { max-width:380px; background:var(--flaeche); border:1px solid var(--linie); border-radius:16px; padding:22px; }
   .bald-dialog h3 { margin:0 0 8px; } .bald-dialog p { color:var(--leise); margin:0 0 16px; }
@@ -88,7 +92,7 @@
   .schlagleiste { display:flex; gap:6px; overflow-x:auto; padding:2px 0 10px; scrollbar-width:thin; }
   .schlagleiste button { flex:0 0 auto; min-width:46px; height:40px; border-radius:10px; border:1px solid var(--linie);
     background:var(--flaeche); cursor:pointer; position:relative; font-variant-numeric:tabular-nums; }
-  .schlagleiste button.aktiv { background:var(--akzent); color:#fff; border-color:var(--akzent); }
+  .schlagleiste button.aktiv { background:var(--akzent); color:var(--auf-akzent); border-color:var(--akzent); font-weight:700; }
   .schlagleiste button i { position:absolute; top:5px; right:5px; width:7px; height:7px; border-radius:50%; }
   .raster { display:grid; grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr); gap:14px; align-items:start; }
   .karte { background:var(--flaeche); border:1px solid var(--linie); border-radius:var(--radius); box-shadow:var(--schatten); }
@@ -103,7 +107,8 @@
     background:color-mix(in srgb, var(--bg) 75%, transparent); backdrop-filter:blur(6px); cursor:pointer; font-size:12px; }
   .spieler { padding:12px 14px 14px; border-top:1px solid var(--linie); }
   .spielzeile { display:flex; align-items:center; gap:10px; }
-  .play { width:48px; height:48px; border-radius:50%; border:none; background:var(--akzent); color:#fff; font-size:18px; cursor:pointer; flex:0 0 auto; }
+  .play { width:48px; height:48px; border-radius:50%; border:none; background:var(--akzent); color:var(--auf-akzent); cursor:pointer; flex:0 0 auto; display:grid; place-items:center; }
+  .play svg { width:20px; height:20px; fill:currentColor; }
   .zeitachse { flex:1; position:relative; padding:14px 0 18px; }
   .zeitachse input { width:100%; accent-color:var(--akzent); }
   .marke { position:absolute; bottom:0; transform:translateX(-50%); font-size:11px; color:var(--leise); white-space:nowrap; cursor:pointer; }
@@ -128,7 +133,28 @@
   .kachel b { display:block; font-size:22px; font-variant-numeric:tabular-nums; }
   .kachel b small { font-size:12px; color:var(--leise); font-weight:500; }
   .kachel span { color:var(--leise); font-size:12.5px; }
+  .kachel.tempo { border:2px solid var(--akzent); background:color-mix(in srgb, var(--akzent) 12%, var(--flaeche2)); }
+  .kachel.tempo b { font-size:34px; font-weight:800; color:var(--akzent); line-height:1.1; }
+  .kachel.tempo b small { font-size:15px; font-weight:700; color:var(--akzent); }
   .schnitt { margin:10px 0 0; }
+  /* Spin (Timo 24.11.2026) */
+  .spinbox { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; }
+  .spin { border-radius:12px; padding:10px 12px; background:var(--flaeche2); border:2px solid transparent; }
+  .spin b { display:block; font-size:18px; } .spin span { color:var(--leise); font-size:12.5px; }
+  .spin.stark { border-color:#e0533d; } .spin.leicht { border-color:#f1a33c; } .spin.unterschnitt { border-color:#33c3ff; } .spin.ohne { border-color:var(--linie); }
+  .spinleiste { position:relative; height:8px; border-radius:4px; margin:8px 0 2px; }
+  .spinball { display:inline-block; vertical-align:middle; }
+  .spinball .dreh { transform-box:view-box; transform-origin:50% 50%; animation:spindreh linear infinite; }
+  @keyframes spindreh { to { transform:rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinball .dreh { animation:none; } }
+  .spinlegende { height:12px; border-radius:6px; margin:6px 0 2px; }
+  .spinskala { display:flex; justify-content:space-between; font-size:11px; color:var(--leise); }
+  .spingross { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .spingross .zahl { font-size:30px; font-weight:800; }
+  .spinrechner { margin-top:12px; }
+  .spinleiste i { position:absolute; top:-4px; width:4px; height:16px; border-radius:2px; background:var(--text); transform:translateX(-2px); }
+  table.spintab { width:100%; border-collapse:collapse; font-size:13px; } table.spintab td, table.spintab th { padding:5px 4px; border-top:1px solid var(--linie); text-align:left; }
+  .platz svg { width:100%; height:auto; display:block; border-radius:10px; } .platz circle[data-i] { cursor:pointer; }
   .ball div { display:flex; gap:8px; margin:6px 0; font-size:14px; } .ball i { flex:0 0 10px; height:10px; border-radius:50%; margin-top:6px; }
   details { border-top:1px solid var(--linie); margin-top:14px; padding-top:8px; }
   summary { cursor:pointer; color:var(--leise); font-weight:600; padding:6px 0; }
@@ -147,7 +173,7 @@
     #ansicht { padding:8px 10px calc(20px + env(safe-area-inset-bottom)); }
     .tabs { display:flex; gap:4px; background:var(--flaeche); border:1px solid var(--linie); padding:4px; border-radius:12px; margin-bottom:10px; }
     .tabs button { flex:1; min-height:38px; border:none; background:none; border-radius:9px; cursor:pointer; font-weight:600; color:var(--leise); }
-    .tabs button.aktiv { background:var(--akzent); color:#fff; }
+    .tabs button.aktiv { background:var(--text); color:var(--bg); }
     .buehne { height:52vh; }
     body[data-tab="video"] .buehne { display:none; }
     body[data-tab="3d"] .videobox { display:none; }
@@ -157,26 +183,72 @@
   }
   @media (min-width: 921px) { .nur-handy { display:none; } }
   @media (max-width: 920px) { #videokarte { display:none; } }
+  .umschalter { position:sticky; top:0; z-index:5; display:flex; gap:4px; padding:4px; margin:0 0 18px;
+    background:var(--flaeche2); border:1px solid var(--linie); border-radius:12px; }
+  .umschalter button { flex:1; display:flex; align-items:center; justify-content:center; gap:8px; padding:11px 6px; border:0; border-radius:9px; background:transparent;
+    color:var(--leise); font:inherit; font-weight:600; font-size:15px; cursor:pointer; transition:.15s; }
+  .umschalter button.an { background:var(--text); color:var(--bg); }
+  .ansicht:not(.an) { display:none; }
   .bereich-info { color:var(--leise); font-size:13px; margin:-4px 0 10px; }
 </style>
 </head>
 <body data-tab="3d">
+<!--SYMBOLE-->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<!-- TT Coach 3D – eigene Symbole (21.11.2026). Linien = currentColor, Ball = var(--ball). 24er-Raster, Strich 1.8.
+     Quelle für alle Seiten: python app/symbole_einbauen.py kopiert diesen Block zwischen die Marken SYMBOLE und /SYMBOLE. -->
+<defs><style>.l{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.b{fill:var(--ball,#ff7a1a)}.f{fill:currentColor}</style></defs>
+<symbol id="i-technik" viewBox="0 0 24 24"><circle class="l" cx="10" cy="4.6" r="2"/><path class="l" d="M10 7v6l-3 6M10 13l3.5 5.5M10 9l-4 2.5M10 9l4.5-1.5 3-3"/><circle class="b" cx="19" cy="3.6" r="1.7"/></symbol>
+<symbol id="i-match" viewBox="0 0 24 24"><path class="l" d="M2.5 16.5h19M12 16.5V11M5 16.5V20M19 16.5V20"/><path class="l" d="M4 12c3-6 9-7.5 12-4" stroke-dasharray=".1 2.6"/><circle class="b" cx="17.6" cy="9" r="1.8"/></symbol>
+<symbol id="i-oeffnen" viewBox="0 0 24 24"><path class="l" d="M3.5 7.5V18a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5V9a1.5 1.5 0 0 0-1.5-1.5h-7L10 5H5a1.5 1.5 0 0 0-1.5 1.5z"/><circle class="b" cx="12" cy="13.5" r="2.3"/></symbol>
+<symbol id="i-aufnahme" viewBox="0 0 24 24"><circle class="b" cx="12" cy="13" r="2.2"/><rect class="l" x="2" y="3" width="5.5" height="4" rx="1"/><rect class="l" x="16.5" y="3" width="5.5" height="4" rx="1"/><rect class="l" x="9.25" y="19" width="5.5" height="3.4" rx="1"/><path class="l" d="M7 8l2.6 2.8M17 8l-2.6 2.8M12 18.6v-2.8" stroke-dasharray=".1 2.2"/></symbol>
+<symbol id="i-vergleich" viewBox="0 0 24 24"><path class="l" d="M3 18c4-1 6-9 9-11s6 0 9-3"/><path class="l" d="M3 20c4-2 7-6 10-6s5-3 8-5" stroke-dasharray="2 2.6"/><path class="l" d="M17 4h4v4"/></symbol>
+<symbol id="i-kamera" viewBox="0 0 24 24"><rect class="l" x="2.5" y="6.5" width="14" height="11" rx="2"/><path class="l" d="M16.5 10.5l5-3v9l-5-3"/><circle class="b" cx="8" cy="12" r="2"/></symbol>
+<symbol id="i-schlagarten" viewBox="0 0 24 24"><circle class="l" cx="10" cy="8.5" r="5.8"/><rect class="l" x="8.6" y="14.3" width="2.8" height="7" rx="1.2"/><path class="l" d="M17.5 4.5a7 7 0 0 1 1.6 7.5M19.1 12l1.8-1.2M19.1 12l-1.9-.9"/></symbol>
+<symbol id="i-live" viewBox="0 0 24 24"><rect class="l" x="7" y="3" width="10" height="17" rx="2"/><path class="l" d="M10 17h4"/><circle class="b" cx="12" cy="10" r="2.4"/><path class="l" d="M3.5 7.5a6 6 0 0 0 0 5M20.5 7.5a6 6 0 0 1 0 5"/></symbol>
+<symbol id="i-aufbau" viewBox="0 0 24 24"><rect class="l" x="8" y="3" width="8" height="5.5" rx="1"/><path class="l" d="M12 8.5V14M12 14l-5 7M12 14l5 7M12 14v7"/><path class="l" d="M19 3.5l2.5 2M21.5 5.5l-2.5 2" /></symbol>
+<symbol id="i-gegner" viewBox="0 0 24 24"><circle class="l" cx="12" cy="12" r="8.5"/><circle class="l" cx="12" cy="12" r="4.5"/><circle class="b" cx="12" cy="12" r="1.7"/></symbol>
+<symbol id="i-satz" viewBox="0 0 24 24"><rect class="l" x="3" y="4.5" width="18" height="15" rx="2"/><path class="l" d="M12 4.5v15M7.5 9v6M15 9h2.5v3H15v3h2.5"/></symbol>
+<symbol id="i-tempo" viewBox="0 0 24 24"><circle class="l" cx="12" cy="13.5" r="7.5"/><path class="l" d="M12 13.5l3.5-3.5M10 3h4M12 3v3"/></symbol>
+<symbol id="i-thema" viewBox="0 0 24 24"><circle class="l" cx="12" cy="12" r="8"/><path class="f" d="M12 4a8 8 0 0 1 0 16z"/></symbol>
+<symbol id="i-hilfe" viewBox="0 0 24 24"><circle class="l" cx="12" cy="12" r="8.5"/><path class="l" d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .8-1 1.5v.4"/><circle class="b" cx="12" cy="16.6" r="1.2"/></symbol>
+<symbol id="i-belag" viewBox="0 0 24 24"><path d="M12 2.8a5.8 5.8 0 0 1 0 11.6z" fill="#c8102e"/><path d="M12 2.8a5.8 5.8 0 0 0 0 11.6z" fill="#111"/><circle class="l" cx="12" cy="8.6" r="5.8"/><rect class="l" x="10.6" y="14.4" width="2.8" height="7" rx="1.2"/></symbol>
+<symbol id="i-schutz" viewBox="0 0 24 24"><rect class="l" x="5" y="10.5" width="14" height="10" rx="2"/><path class="l" d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle class="b" cx="12" cy="15.5" r="1.6"/></symbol>
+<symbol id="i-demo" viewBox="0 0 24 24"><circle class="l" cx="12" cy="12" r="8.5"/><path class="b" d="M10 8.2v7.6l6-3.8z"/></symbol>
+<symbol id="i-handy" viewBox="0 0 24 24"><rect class="l" x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path class="l" d="M10.5 18.5h3"/><circle class="b" cx="12" cy="9.5" r="2.2"/></symbol>
+<symbol id="i-haupt" viewBox="0 0 24 24"><rect class="l" x="8.5" y="7" width="7" height="11" rx="1.6"/><circle class="b" cx="12" cy="12.5" r="1.6"/><path class="l" d="M8.5 9.5L4 6M15.5 9.5L20 6M12 18v3.5"/><circle class="l" cx="3.5" cy="5.5" r="1.4"/><circle class="l" cx="20.5" cy="5.5" r="1.4"/><circle class="l" cx="12" cy="22" r="1"/></symbol>
+<symbol id="i-pc" viewBox="0 0 24 24"><rect class="l" x="3" y="4" width="18" height="12" rx="1.6"/><path class="l" d="M9 20h6M12 16v4"/><circle class="b" cx="12" cy="10" r="2"/></symbol>
+<symbol id="i-bald" viewBox="0 0 24 24"><circle class="l" cx="12" cy="12" r="8.5"/><path class="l" d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><circle class="l" cx="12" cy="12" r="7.5"/><path class="l" d="M4.5 12c2.5 2.2 12.5 2.2 15 0"/><path class="l" d="M15.5 4.2l2.6.3-.9 2.4"/></symbol>
+<symbol id="i-kreuz" viewBox="0 0 24 24"><rect class="l" x="4" y="4" width="16" height="16" rx="3"/><path class="l" d="M8 12.2l2.8 2.8L16.5 9"/></symbol>
+<symbol id="i-paket" viewBox="0 0 24 24"><path class="l" d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path class="l" d="M4 8l8 4 8-4M12 12v8"/></symbol>
+<symbol id="i-platz" viewBox="0 0 24 24"><rect class="l" x="3" y="6" width="18" height="12" rx="1.5"/><path class="l" d="M12 6v12"/><circle class="b" cx="16.5" cy="10.5" r="2"/></symbol>
+</svg>
+<!--/SYMBOLE-->
 
 <header class="kopf">
   <div class="logo" id="heim" style="cursor:pointer">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="26" cy="26" r="20" fill="#3d8bfd"/><rect x="34" y="38" width="9" height="24" rx="4" transform="rotate(-40 38 50)" fill="#c8a165"/><circle cx="50" cy="14" r="7" fill="#ff8a3d"/></svg>
-    <span>TT Technik</span>
+    <img src="icon.svg" alt="" width="30" height="30" style="border-radius:8px">
+    <span>TT Coach 3D</span>
   </div>
   <div class="titel" id="titel"></div>
-  <button class="knopf rund versteckt" id="hilfeKnopf" title="So liest du die Analyse">?</button>
-  <button class="knopf rund" id="thema" title="Hell/Dunkel">◐</button>
+  <button class="knopf rund versteckt" id="hilfeKnopf" title="So liest du die Analyse"><svg><use href="#i-hilfe"/></svg></button>
+  <button class="knopf rund" id="thema" title="Hell/Dunkel"><svg><use href="#i-thema"/></svg></button>
 </header>
 
 <!-- ================= Startseite ================= -->
 <section id="start">
+  <div class="umschalter" role="tablist">
+    <button role="tab" data-ansicht="technik"><svg><use href="#i-technik"/></svg>Technik-Analyse</button>
+    <button role="tab" data-ansicht="match"><svg><use href="#i-match"/></svg>Match-Analyse</button>
+    <button role="tab" data-ansicht="spin"><svg><use href="#i-spin"/></svg>Spin</button>
+  </div>
+  <div class="ansicht" id="ansicht-technik">
   <div class="held">
     <h1>Deine Technik in 3D</h1>
     <p>Öffne eine Analyse-Datei (<b>.ttschlag</b>) – jeder Schlag als 3D-Modell mit Video, Ball, Schläger und den wichtigsten Verbesserungen.</p>
+    <!-- Großer Bau G (22.11.): ein großer Startknopf pro Modus -->
+    <button class="knopf primaer startgross" onclick="document.querySelector('[data-aktion=sammeln]').click()">3D-Training aufnehmen</button>
   </div>
   <div class="ablage" id="ablage">
     <button class="knopf primaer" id="oeffnen">Analyse öffnen</button>
@@ -185,25 +257,58 @@
   </div>
   <div class="liste" id="liste"></div>
   <div class="bereich"><h2>3D-Analyse · Training mit 3 Kameras</h2><p class="bereich-info">Filmen, am PC auswerten, Analyse als Datei ansehen. Unabhängig vom Live-Coaching.</p><div class="kacheln2">
-    <button class="funktion" data-aktion="oeffnen"><div class="sym">📂</div><b>Analyse öffnen</b><span>.ttschlag-Datei vom Trainer</span></button>
-    <button class="funktion versteckt" id="demoKnopf" data-aktion="demo"><div class="sym">🏓</div><b>Demo ansehen</b><span>5 Vorhand-Topspins mit Ball &amp; Schläger</span></button>
-    <button class="funktion" data-aktion="sammeln"><div class="sym">📡</div><b>Aufnahmen sammeln</b><span>3 Handys → Hauptgerät → PC</span></button>
-    <button class="funktion" data-aktion="vergleich"><div class="sym">📈</div><b>Vorher / Nachher</b><span>Zwei Analysen vergleichen</span></button>
-    <button class="funktion" data-aktion="kamera"><div class="sym">📷</div><b>Kamera prüfen</b><span>Filmt dieses Handy 240 fps für 3D?</span></button>
-    <button class="funktion bald" data-bald="Rückhand-Topspin, Schupf, Block und Flip – mit eigenen Leitbild-Zielwerten."><div class="sym">🔄</div><b>Weitere Schlagarten</b><span>Rückhand, Schupf, Block …</span></button>
+    <button class="funktion" data-aktion="oeffnen"><div class="sym"><svg><use href="#i-oeffnen"/></svg></div><b>Analyse öffnen</b><span>.ttschlag-Datei vom Trainer</span></button>
+    <button class="funktion versteckt" id="demoKnopf" data-aktion="demo"><div class="sym"><svg><use href="#i-demo"/></svg></div><b>Demo ansehen</b><span>5 Vorhand-Topspins mit Ball &amp; Schläger</span></button>
+    <button class="funktion" data-aktion="sammeln"><div class="sym"><svg><use href="#i-aufnahme"/></svg></div><b>3D-Aufnahme</b><span>3 Handys ausrichten, gleichzeitig filmen → PC</span></button>
+    <button class="funktion" data-aktion="vergleich"><div class="sym"><svg><use href="#i-vergleich"/></svg></div><b>Vorher / Nachher</b><span>Zwei Analysen vergleichen</span></button>
+    <button class="funktion" data-aktion="kamera"><div class="sym"><svg><use href="#i-kamera"/></svg></div><b>Kamera prüfen</b><span>Filmt dieses Handy 240 fps für 3D?</span></button>
+    <button class="funktion" data-aktion="schlagarten"><div class="sym"><svg><use href="#i-schlagarten"/></svg></div><b>Alle Schlagarten</b><span>Vorhand, Rückhand, Schupf, Flip, Block, Konter, Schuss</span></button>
   </div></div>
+  </div>
+  <div class="ansicht" id="ansicht-match">
+  <div class="held">
+    <h1>Live im Match</h1>
+    <p>Ein Handy schräg hinter dir, 2,5–3 m hoch – die App zählt Ballwechsel, erkennt deine und die Schläge des Gegners und zeigt, wohin die Bälle gehen. Kein Video, kein PC. Genaue Technik → 3D-Analyse.</p>
+    <button class="knopf primaer startgross" onclick="document.getElementById('liveKnopf').click()">Live im Match starten</button>
+  </div>
   <div class="bereich"><h2>Live-Coaching · 1 Handy im Spiel</h2><p class="bereich-info">Alles läuft direkt auf dem Handy, kein Video, kein PC. Unabhängig von der 3D-Analyse.</p><div class="kacheln2">
-    <button class="funktion bald" id="liveKnopf" data-bald="Handy seitlich ans Netz stellen: Die App filmt, wertet jeden Schlag sofort aus und verwirft das Bild wieder. In der Android-App bereits verfügbar."><div class="sym">🎥</div><b>Live-Coaching</b><span>1 Handy, Tipp nach jedem Schlag</span></button>
-    <button class="funktion bald" data-bald="Die App erkennt die Plattenecken und sagt dir, ob die Kamera richtig steht – weiter weg, höher oder gedreht."><div class="sym">📐</div><b>Kamera-Aufbauhilfe</b><span>Steht die Kamera richtig?</span></button>
-    <button class="funktion bald" data-bald="Wohin spielt der Gegner Fehler? Welche Bälle bringen ihn in Probleme? Statistik aus dem Ballflug."><div class="sym">🎯</div><b>Schwächen des Gegners</b><span>Platzierung &amp; Fehler</span></button>
-    <button class="funktion bald" id="satzKnopf" data-bald="Nach jedem Satz: dein Hauptpunkt und wie viele Schläge im Zielbereich waren. In der Android-App im Live-Coaching enthalten."><div class="sym">📊</div><b>Satzauswertung</b><span>Teil des Live-Coachings</span></button>
-    <button class="funktion" data-aktion="tempo"><div class="sym">⚡</div><b>Geschwindigkeitstest</b><span>Schafft dieses Handy die Live-KI?</span></button>
+    <button class="funktion bald" id="liveKnopf" data-bald="Handy schräg hinter dir, 2,5–3 m hoch: Die App wertet jedes Bild sofort aus und verwirft es wieder. In der Android-App bereits verfügbar."><div class="sym"><svg><use href="#i-live"/></svg></div><b>Live-Coaching</b><span>Ballwechsel, Schlagarten, Platzierung</span></button>
+    <button class="funktion" data-aktion="aufbau"><div class="sym"><svg><use href="#i-aufbau"/></svg></div><b>Kamera-Aufbauhilfe</b><span>Steckt im Start: grün = Kamera steht richtig</span></button>
+    <button class="funktion bald" data-bald="Wohin spielt der Gegner Fehler? Welche Bälle bringen ihn in Probleme? Statistik aus dem Ballflug."><div class="sym"><svg><use href="#i-gegner"/></svg></div><b>Schwächen des Gegners</b><span>Platzierung &amp; Fehler</span></button>
+    <button class="funktion bald" id="satzKnopf" data-bald="Nach jedem Satz: Ballwechsel, Platzierungen, Längen und Schlagarten von dir und deinem Gegner. In der Android-App im Live-Coaching enthalten."><div class="sym"><svg><use href="#i-satz"/></svg></div><b>Satzauswertung</b><span>Teil des Live-Coachings</span></button>
+    <button class="funktion" data-aktion="tempo"><div class="sym"><svg><use href="#i-tempo"/></svg></div><b>Geschwindigkeitstest</b><span>Schafft dieses Handy die Live-KI?</span></button>
   </div></div>
+  </div>
+  <div class="ansicht" id="ansicht-spin">
+  <div class="held">
+    <h1>Spin erkennen</h1>
+    <p>Wie viel Spin hat dein Ball – und was spielt dir der Zuspieler ein? Gemessen aus der Flugkurve (der Ball wird durch den Spin
+      quer zur Flugrichtung abgelenkt) und dem Schlägerblatt im Treffpunkt. Stufen: <b>Unterschnitt</b> · <b>leichter Topspin (Konter)</b> · <b>starker Topspin</b>.</p>
+    <div class="spinrechner">
+      <label class="knopf" style="display:inline-block;cursor:pointer">Analysen hineingeben (.ttschlag)
+        <input type="file" id="spinDateien" multiple accept=".ttschlag,.json,application/json" class="versteckt"></label>
+      <div id="spinAuswahl" class="leise" style="margin:10px 0">Noch keine Analyse – oben hineingeben.</div>
+      <label class="leise">Schläger <input id="spinSchlaeger" list="spinSchlaegerListe" value="Mein Schläger" style="max-width:220px"></label>
+      <datalist id="spinSchlaegerListe"></datalist>
+      <button class="knopf primaer startgross" id="spinRechnen">Spin errechnen</button>
+    </div>
+  </div>
+  <div id="spinErgebnis"></div>
+  <div class="bereich"><h2>Spin · 3D-Analyse</h2><p class="bereich-info">Aus der 3D-Aufnahme mit 3 Kameras, am PC gerechnet. Steht in jeder neuen .ttschlag-Datei bei jedem Schlag.</p><div class="kacheln2">
+    <button class="funktion" data-aktion="spin_uebersicht"><div class="sym"><svg><use href="#i-spin"/></svg></div><b>Spin-Übersicht</b><span>Alle Schläge einer Analyse nach Spin-Stufe</span></button>
+    <button class="funktion" data-aktion="spin_zuspiel"><div class="sym"><svg><use href="#i-match"/></svg></div><b>Spin vom Zuspieler</b><span>Was kam an: ohne Schnitt oder Unterschnitt?</span></button>
+    <button class="funktion" data-aktion="spin_erklaerung"><div class="sym"><svg><use href="#i-hilfe"/></svg></div><b>So misst die App Spin</b><span>Flugkurve + Schlägerblatt, wie genau</span></button>
+    <button class="funktion bald" data-bald="Ein Ball mit aufgemalten Markierungen wird mit 240 Bildern/s gefilmt – daraus zählt der PC die echten Umdrehungen pro Sekunde und eicht damit die Spin-Stufen. Dann zeigt die App Spin in U/s statt nur in Stufen."><div class="sym"><svg><use href="#i-kamera"/></svg></div><b>Spin eichen</b><span>Mit bemaltem Ball → Umdrehungen pro Sekunde</span></button>
+  </div></div>
+  <div class="bereich"><h2>Spin · Live (1 Handy)</h2><p class="bereich-info">Getrennt von der 3D-Analyse. Aus nur einer Kamera ist die Flugkurve noch nicht geprüft.</p><div class="kacheln2">
+    <button class="funktion bald" data-bald="Live gibt es Spin erst, wenn er aus der Endperspektive (1 Handy schräg hinter dir, 2,5–3 m hoch) gegen die 3D-Messung geprüft ist. Bis dahin keine Live-Spin-Angabe, damit nichts Falsches angezeigt wird."><div class="sym"><svg><use href="#i-live"/></svg></div><b>Spin live</b><span>Noch nicht geprüft</span></button>
+  </div></div>
+  </div>
   <div class="bereich"><h2>Einstellungen &amp; Info</h2><div class="kacheln2">
-    <button class="funktion" data-aktion="thema"><div class="sym">◐</div><b>Hell / Dunkel</b><span>Darstellung wechseln</span></button>
-    <button class="funktion" data-aktion="hilfe"><div class="sym">❓</div><b>So funktioniert's</b><span>3D, Zeitlupe, Hauptpunkt</span></button>
-    <button class="funktion" data-aktion="belag"><div class="sym">🎨</div><b>Belagfarbe Vorhand</b><span id="belagText">Rot</span></button>
-    <button class="funktion" data-aktion="info"><div class="sym">🔒</div><b>Datenschutz &amp; Über</b><span>Was mit deinen Daten passiert</span></button>
+    <button class="funktion" data-aktion="thema"><div class="sym"><svg><use href="#i-thema"/></svg></div><b>Hell / Dunkel</b><span>Darstellung wechseln</span></button>
+    <button class="funktion" data-aktion="hilfe"><div class="sym"><svg><use href="#i-hilfe"/></svg></div><b>So funktioniert's</b><span>3D, Zeitlupe, Hauptpunkt</span></button>
+    <button class="funktion" data-aktion="belag"><div class="sym"><svg><use href="#i-belag"/></svg></div><b>Belagfarbe Vorhand</b><span id="belagText">Rot</span></button>
+    <button class="funktion" data-aktion="info"><div class="sym"><svg><use href="#i-schutz"/></svg></div><b>Datenschutz &amp; Über</b><span>Was mit deinen Daten passiert</span></button>
   </div></div>
 </section>
 
@@ -221,6 +326,7 @@
     </ol>
     <p class="unter">Die Zielwerte sind Startwerte nach dem Leitbild – im Zweifel mit dem Trainer besprechen.</p>
   </div>
+  <div class="chips" id="artfilter" style="margin:0 0 8px"></div>
   <div class="schlagleiste" id="schlaege"></div>
   <div class="tabs nur-handy" id="tabs">
     <button data-tab="3d" class="aktiv">3D</button><button data-tab="video">Video</button><button data-tab="beides">Beides</button>
@@ -237,12 +343,13 @@
       <div class="videobox nur-handy"></div>
       <div class="spieler">
         <div class="spielzeile">
-          <button class="play" id="play" aria-label="Abspielen">▶</button>
+          <button class="play" id="play" aria-label="Abspielen"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></button>
           <div class="zeitachse"><input type="range" id="regler" min="0" max="100" value="0"><div id="marken"></div></div>
         </div>
         <div class="chips">
           <select id="tempo"><option value="0.1">0,1×</option><option value="0.25" selected>0,25×</option><option value="0.5">0,5×</option><option value="1">1×</option></select>
           <button data-sprung="ausholen">Ausholen</button><button data-sprung="treffpunkt">Treffpunkt</button><button data-sprung="ausschwung">Ausschwung</button>
+          <button id="nurBis" title="Alles nach dem Ausschwung (zurück in die Bereitschaft) ausblenden">Nur bis Ausschwung</button>
           <span class="unter hilfe-pc" style="align-self:center;margin-left:auto">Ziehen = drehen · Rad = zoomen · Rechtsklick = schieben</span>
         </div>
       </div>
@@ -253,10 +360,12 @@
         <h2 id="kopfzeile"></h2><div class="unter" id="beschr"></div>
         <div id="tipps"></div>
         <div id="ball" class="ball"></div>
+        <div id="platz" class="platz"></div>
         <details id="messwerte"><summary>Alle Messwerte</summary><table id="tabelle"></table><p class="unter" id="refhinweis"></p></details>
       </div>
     </div>
   </div>
+  <div class="karte inhalt platz" id="ende" style="margin-top:12px"></div>
 </section>
 
 <script type="importmap">
@@ -270,12 +379,18 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 const EINGEBETTET = /*DATEN*/null;   // bei einer Einzeldatei zum Teilen steht hier die Analyse
 const $ = id => document.getElementById(id);
+// Schlagarten (21.11.2026: alle Schlagarten in der App, Zielwerte nur wo ein Leitbild existiert)
+const ARTNAME = { vorhand_topspin: "Vorhand-Topspin", rueckhand_topspin: "Rückhand-Topspin", vorhand_konter: "Vorhand-Konter",
+  rueckhand_konter: "Rückhand-Konter", vorhand_schupf: "Vorhand-Schupf", rueckhand_schupf: "Rückhand-Schupf", vorhand_block: "Vorhand-Block",
+  rueckhand_block: "Rückhand-Block", vorhand_flip: "Vorhand-Flip", rueckhand_flip: "Rückhand-Flip", vorhand_schuss: "Vorhand-Schuss",
+  rueckhand_schuss: "Rückhand-Schuss" };
+const artName = a => ARTNAME[a] || (a ? a.replaceAll("_", " ") : "ohne Schlagart");
 
 // ---------------------------------------------------------------- Thema
 const themaSpeicher = (() => { try { return localStorage.getItem("thema"); } catch { return null; } })();
 if (themaSpeicher) document.documentElement.dataset.theme = themaSpeicher;
 $("thema").onclick = () => {
-  const dunkelJetzt = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() === "#0f1420";
+  const dunkelJetzt = getComputedStyle(document.documentElement).getPropertyValue("--modus").trim() === "dunkel";
   const neu = dunkelJetzt ? "light" : "dark";
   document.documentElement.dataset.theme = neu;
   try { localStorage.setItem("thema", neu); } catch {}
@@ -304,6 +419,18 @@ async function loesche(id) {
 }
 // ---------------------------------------------------------------- Startseite: Funktionen + Coming soon
 document.querySelectorAll(".funktion").forEach(k => k.onclick = () => {
+  if (k.dataset.aktion === "schlagarten") {
+    const d = document.createElement("div"); d.className = "bald-dialog";
+    d.innerHTML = `<div><h3>Alle Schlagarten</h3><p>Die 3D-Analyse zeigt jeden Schlag – Bewegung, Phasen und Messwerte – egal welche Schlagart.
+      Tipps gibt es nur, wo es Zielwerte aus einem Leitbild gibt:</p><ul style="margin:0 0 14px;padding-left:18px;color:var(--leise)">
+      <li><b>Vorhand-Topspin</b> – DTTB-Leitbild (ohne Schnitt) und VDTT (gegen Unterschnitt)</li>
+      <li><b>Rückhand-Topspin</b> – DTTB-Leitbild: Stand und Oberkörper (weitere Punkte folgen)</li>
+      <li><b>Schupf, Flip, Block, Konter, Schuss</b> – noch keine Zielwerte, nur Messwerte</li></ul>
+      <p>Die Schlagart erkennt der PC aus dem 3D-Skelett; du kannst sie mit <b>schlag_pruefen.py</b> bestätigen oder korrigieren.</p>
+      <button class="knopf primaer">Verstanden</button></div>`;
+    d.onclick = e => { if (e.target === d || e.target.tagName === "BUTTON") d.remove(); };
+    document.body.appendChild(d); return;
+  }
   if (k.dataset.bald) {
     const d = document.createElement("div"); d.className = "bald-dialog";
     d.innerHTML = `<div><h3>${k.querySelector("b").textContent} – bald verfügbar</h3><p>${k.dataset.bald}</p><button class="knopf primaer">Verstanden</button></div>`;
@@ -318,11 +445,15 @@ document.querySelectorAll(".funktion").forEach(k => k.onclick = () => {
   else if (a === "belag") { const neu = belagVorhand() === "rot" ? "schwarz" : "rot";
     try { localStorage.setItem("belag_vorhand", neu); } catch {} zeigeBelag();
     dialog("Belagfarbe Vorhand: " + (neu === "rot" ? "Rot" : "Schwarz"), "Die 3D-Ansicht färbt die Vorhandseite deines Schlägers jetzt " + (neu === "rot" ? "rot" : "schwarz") + ". Nochmal antippen zum Wechseln."); }
-  else if (a === "info") dialog("Datenschutz & Über", "Deine Analysen bleiben auf deinem Gerät – es wird nichts hochgeladen. Im Live-Coaching wird jedes Kamerabild sofort ausgewertet und verworfen, es entsteht kein Video. Analysen von anderen Personen nur mit deren Einverständnis teilen.<br><br>TT Technik · Version 0.8.1 · 3D-Technikanalyse nach dem Leitbild. Skelett im Live-Coaching: MediaPipe (Apache-2.0), 3D-Darstellung: three.js (MIT).");
+  else if (a === "info") dialog("Datenschutz & Über", "Deine Analysen bleiben auf deinem Gerät – es wird nichts hochgeladen. Im Live-Coaching wird jedes Kamerabild sofort ausgewertet und verworfen, es entsteht kein Video. Analysen von anderen Personen nur mit deren Einverständnis teilen.<br><br>TT Coach 3D · Version 0.25.0-test · 3D-Technikanalyse nach dem Leitbild. Skelett im Live-Coaching: MediaPipe (Apache-2.0), Skelett der 3D-Aufnahme: RTMPose (Apache-2.0), 3D-Darstellung: three.js (MIT).");
   else if (a === "kamera") kameraPruefen();
+  else if (a === "spin_uebersicht") spinUebersicht(false);
+  else if (a === "spin_zuspiel") spinUebersicht(true);
+  else if (a === "spin_erklaerung") dialog("So misst die App Spin", SPIN_ERKLAERUNG);
   else if (a === "tempo") geschwindigkeitstest();
+  else if (a === "aufbau") $("liveKnopf").click();          // Großer Bau G: Aufbauhilfe steckt im Start von Live und 3D
   else if (a === "sammeln") { if (window.Capacitor?.isNativePlatform?.()) location.href = "verbinden.html";
-    else dialog("Aufnahmen sammeln", "Das geht nur in der Android-App TT Technik: Die Kamera-Handys schicken ihre Videos direkt an ein Hauptgerät, das sie gesammelt an den PC gibt."); }
+    else dialog("Aufnahmen sammeln", "Das geht nur in der Android-App TT Coach 3D: Die Kamera-Handys schicken ihre Videos direkt an ein Hauptgerät, das sie gesammelt an den PC gibt."); }
   else if (a === "hilfe") { const d = document.createElement("div"); d.className = "bald-dialog";
     d.innerHTML = `<div><h3>So funktioniert's</h3><p>Analyse öffnen → Schlag oben wählen → ▶ für Zeitlupe. Mit dem Finger drehst du das 3D-Modell, mit zwei Fingern zoomst du. Der Hauptpunkt zeigt, was du als Nächstes verbessern solltest.</p><button class="knopf primaer">Los geht's</button></div>`;
     d.onclick = e => { if (e.target === d || e.target.tagName === "BUTTON") d.remove(); }; document.body.appendChild(d); }
@@ -335,12 +466,12 @@ window.oeffneGeteilt = async url => {
 // Kamera prüfen (nur Android-App, KameraPlugin.java): was gibt das Handy einer fremden App her?
 async function kameraPruefen() {
   const C = window.Capacitor, K = C && (C.Plugins?.Kamera || (C.registerPlugin && C.registerPlugin("Kamera")));
-  if (!K || !C.isNativePlatform?.()) { dialog("Kamera prüfen", "Das geht nur in der Android-App TT Technik."); return; }
+  if (!K || !C.isNativePlatform?.()) { dialog("Kamera prüfen", "Das geht nur in der Android-App TT Coach 3D."); return; }
   try {
     const r = await K.pruefe(), hinten = r.kameras.filter(k => k.seite === "hinten").sort((a, b) => (b.bildwinkel_grad || 0) - (a.bildwinkel_grad || 0));
     const zeile = k => `<li><b>${(k.bildwinkel_grad || "?")}° Bildwinkel</b>${k.bildwinkel_grad >= 95 ? " (Weitwinkel)" : ""}: normal bis ${k.fps_normal} fps · Zeitlupe für Apps: ${k.zeitlupe_freigegeben ? "<b>bis " + k.fps_zeitlupe_max + " fps</b> (" + k.zeitlupe.join(", ") + ")" : "nicht freigegeben"}</li>`;
     const best = Math.max(0, ...hinten.map(k => k.fps_zeitlupe_max));
-    const fazit = best >= 240 ? "240 fps gehen auch in einer eigenen App – Aufnahme direkt in TT Technik möglich."
+    const fazit = best >= 240 ? "240 fps gehen auch in einer eigenen App – Aufnahme direkt in TT Coach 3D möglich."
       : best >= 120 ? `Fremde Apps bekommen höchstens ${best} fps. Für 240 fps weiter mit der Kamera-App filmen.`
       : "Keine Zeitlupe für fremde Apps freigegeben – für die 3D-Aufnahme weiter mit der Kamera-App filmen.";
     dialog("Kamera prüfen – " + r.geraet, `<ul style="text-align:left;padding-left:18px">${hinten.map(zeile).join("") || "<li>keine Rückkamera gefunden</li>"}</ul><p><b>${fazit}</b></p><p style="font-size:12px;opacity:.7">Android ${r.android}. Bitte Bildschirmfoto an Timo/Claude schicken.</p>`);
@@ -349,8 +480,8 @@ async function kameraPruefen() {
 // Geschwindigkeitstest (nur Android-App, KiPlugin.java): die Handy-KIs (TFLite) auf CPU und GPU messen
 async function geschwindigkeitstest() {
   const C = window.Capacitor, K = C && (C.Plugins?.Ki || (C.registerPlugin && C.registerPlugin("Ki")));
-  if (!K || !C.isNativePlatform?.()) { dialog("Geschwindigkeitstest", "Das geht nur in der Android-App TT Technik."); return; }
-  const modelle = [["ball_handy_n", "Ball"], ["schlaeger_handy_n", "Schläger"]];
+  if (!K || !C.isNativePlatform?.()) { dialog("Geschwindigkeitstest", "Das geht nur in der Android-App TT Coach 3D."); return; }
+  const modelle = [["rtmpose_s_halpe26", "Skelett s (Standard)"], ["rtmpose_m_halpe26", "Skelett m (genau)"], ["ball_frei_l", "Ball groß"], ["ball_frei_s", "Ball klein"], ["schlaeger_frei_s", "Schläger"]];   // lizenzfrei
   const d = dialog("Geschwindigkeitstest", "Messe … (ca. 1 Minute, Handy nicht sperren)"), p = d.querySelector("p");
   const zeilen = []; let geraet = "";
   const ms = v => v == null ? "–" : (v < 10 ? v.toFixed(1) : Math.round(v)) + " ms";
@@ -358,9 +489,10 @@ async function geschwindigkeitstest() {
     p.innerHTML = zeilen.join("") + `<p>Messe ${name} …</p>`;
     try {
       const r = await K.messen({ modell: m, laeufe: 15 }); geraet = r.geraet;
-      const best = Math.min(r.cpu_ms ?? 1e9, r.gpu_ms ?? 1e9), wo = (r.gpu_ms ?? 1e9) < (r.cpu_ms ?? 1e9) ? "GPU" : "CPU";
+      const gpuBest = Math.min(r.gpu_ms ?? 1e9, r.gpu_schnell_ms ?? 1e9);
+      const best = Math.min(r.cpu_ms ?? 1e9, gpuBest), wo = gpuBest < (r.cpu_ms ?? 1e9) ? "GPU" : "CPU";
       const minute = 14400 * best / 60000;   // 1 Minute 240-fps-Video
-      zeilen.push(`<li><b>${name}</b> (${r.eingabe}): CPU ${ms(r.cpu_ms)} · GPU ${ms(r.gpu_ms)}${r.gpu_fehler ? " <span style='opacity:.6'>(GPU geht nicht)</span>" : ""}<br>` +
+      zeilen.push(`<li><b>${name}</b> (${r.eingabe}): CPU ${ms(r.cpu_ms)} · GPU genau ${ms(r.gpu_ms)} · <b>schnell ${ms(r.gpu_schnell_ms)}</b>${r.gpu_fehler ? " <span style='opacity:.6'>(GPU geht nicht)</span>" : ""}<br>` +
         `→ live bis <b>${Math.floor(1000 / best)} Bilder/s</b> (${wo}) · 1 min 240-fps-Video in ca. <b>${minute < 1 ? "<1" : minute.toFixed(0)} min</b></li>`);
     } catch (e) { zeilen.push(`<li><b>${name}</b>: Fehler – ${e.message || e}</li>`); }
   }
@@ -416,7 +548,7 @@ function zeigeVergleich(a, b) {
   for (const k of Object.keys(A.w)) { if (!B.w[k]) continue;
     const x = A.w[k], y = B.w[k], r = y.bereich || x.bereich;
     const da = abst(x.median, r), db = abst(y.median, r);
-    const sym = da == null ? "" : db < da - 1e-6 ? "✅ besser" : db > da + 1e-6 ? "⚠️ weiter weg" : (db === 0 ? "✅ im Ziel" : "–");
+    const sym = da == null ? "" : db < da - 1e-6 ? "<span class=\"st-ok\">besser</span>" : db > da + 1e-6 ? "<span class=\"st-warn\">weiter weg</span>" : (db === 0 ? "<span class=\"st-ok\">im Ziel</span>" : "–");
     const f = v => Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(2);
     zeilen += `<tr><td>${x.name}</td><td>${f(x.median)}</td><td>${f(y.median)}</td><td>${r ? f(r[0]) + "–" + f(r[1]) : ""} ${x.einheit || ""}</td><td>${sym}</td></tr>`;
   }
@@ -434,11 +566,204 @@ async function ladeDemo() {
 }
 // iPhone/iPad: unbekannte Endung .ttschlag wäre im Dateifenster grau → dort alle Dateien zulassen (Inhalt wird ohnehin geprüft)
 if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) $("datei").removeAttribute("accept");
+// Umschalter oben: Technik-Analyse (3D) ↔ Match-Analyse (Live) – zwei getrennte Teile
+function zeigeAnsicht(a) {
+  document.querySelectorAll(".umschalter button").forEach(b => { const an = b.dataset.ansicht === a;
+    b.classList.toggle("an", an); b.setAttribute("aria-selected", an); });
+  document.querySelectorAll(".ansicht").forEach(d => d.classList.toggle("an", d.id === "ansicht-" + a));
+  try { localStorage.setItem("tt_ansicht", a); } catch {}
+}
+document.querySelectorAll(".umschalter button").forEach(b => b.onclick = () => zeigeAnsicht(b.dataset.ansicht));
+{ let a = "technik"; try { a = localStorage.getItem("tt_ansicht") || a; } catch {} zeigeAnsicht(["match", "spin"].includes(a) ? a : "technik"); }
+$("spinRechnen").onclick = () => spinRechnen();
+$("spinDateien").onchange = async e => { for (const f of e.target.files) await spinDateiDazu(f); e.target.value = ""; spinAuswahlZeigen(true); };
+spinAuswahlZeigen(false);
 const NATIV = !!window.Capacitor?.isNativePlatform?.();   // Android-App: Live-Coaching + Demo sind eingebaut
 fetch("spiel.html").catch(() => ({ ok: false })).then(r => { if (r.ok || NATIV) { const k = $("liveKnopf"); k.classList.remove("bald");
   delete k.dataset.bald; k.onclick = () => location.href = "spiel.html";
   const z = $("satzKnopf"); z.classList.remove("bald"); delete z.dataset.bald; z.onclick = () => location.href = "spiel.html"; } }).catch(() => {});
 fetch("demo.ttschlag").catch(() => ({ ok: false })).then(r => { if (r.ok || NATIV) $("demoKnopf").classList.remove("versteckt"); }).catch(() => {});
+
+// ---------------------------------------------------------------- Spin (Timo 24.11.2026) – nur Messung, keine Tipps
+const SPIN_NAME = { stark: "starker Topspin", leicht: "leichter Topspin (Konter)", unterschnitt: "Unterschnitt", ohne: "ohne Schnitt / leichter Oberschnitt" };
+const SPIN_ERKLAERUNG = `<b>Flugkurve:</b> Spin drückt den Ball quer zur Flugrichtung – Topspin nach unten, Unterschnitt nach oben. Der PC legt
+  eine Kurve durch die gemessenen Ballpunkte (240 Bilder/s, 3 Kameras) und nimmt nur den Teil quer zur Flugrichtung, damit der
+  Luftwiderstand nicht stört. <b>Schläger:</b> Blattwinkel (geschlossen/offen) und Schlägertempo quer zum Blatt (streifend) im Treffpunkt.<br><br>
+  <b>Wie genau:</b> An 188 Schlägen geprüft: Topspin/Schupf und Zuspiel ohne/Unterschnitt trennt die Messung sicher, leichter vs.
+  starker Topspin nur ungefähr (rund 3 von 4 richtig).<br><br>
+  <b>Umdrehungen (U/s):</b> aus der Ablenkung über ein übliches Kugel-Modell umgerechnet – eine <b>Näherung</b>, noch nicht mit dem
+  bemalten Ball geeicht. <b>Belag-Griffigkeit:</b> Wie viel der streifenden Schlägerbewegung als Drehung im Ball ankommt. Die App lernt
+  sie aus deinen Bällen (jede Analyse kommt dazu) und zeigt immer nur den <b>Mittelwert</b>. Der Spin je Schlag ist dann das Mittel aus
+  Flugkurve und „Griffigkeit × streifendes Schlägertempo“. Vorläufig, mit dem Trainer prüfen.`;
+// ---- Spin errechnen (Timo 24.11.2026): Umdrehungen, Belag-Griffigkeit lernen, Farbverlauf auf dem Ball. Nur Messung, keine Tipps.
+// Formel wie spin_messen.umdrehungen (Python): C_L = S/(1+2S), S = r·ω/v, Spin-Maß = MAGNUS_K·C_L·v. Näherung, ungeeicht.
+const BALL_R = 0.02, MAGNUS_K = 1.2 * Math.PI * BALL_R ** 2 / (2 * 2.7e-3);
+function umdrehungen(top, v) {
+  if (top == null || !v || v < 1) return null;
+  const cl = top / (MAGNUS_K * v); if (Math.abs(cl) >= 0.45) return null;
+  const sp = Math.abs(cl) / (1 - 2 * Math.abs(cl)), us = Math.sign(cl) * sp * v / BALL_R / (2 * Math.PI);
+  return Math.abs(us) <= 150 ? us : null;          // wie MAX_US in spin_messen.py
+}
+const GRIFF_GRENZEN = [0.2, 1.5];          // außerhalb = Messfehler (Ball oder Schläger falsch erkannt), wird nicht gelernt
+function griffAlle() { try { return JSON.parse(localStorage.getItem("spin_griff") || "{}"); } catch { return {}; } }
+function griffSichern(g) { try { localStorage.setItem("spin_griff", JSON.stringify(g)); } catch {} }
+function griffMittel(name) {
+  const w = Object.values(griffAlle()[name] || {});
+  return w.length ? { wert: w.reduce((a, b) => a + b, 0) / w.length, n: w.length } : null;
+}
+const spinSchlaeger = () => ($("spinSchlaeger")?.value || "").trim() || "Mein Schläger";
+// Rohwerte eines Schlags: Flugkurve (U/s) und streifendes Schlägertempo (m/s)
+function spinRoh(sp) {
+  const b = sp?.dein_ball; if (!b) return {};
+  const v = b.tempo_ms ?? (b.kmh != null ? b.kmh / 3.6 : null);
+  let flug = b.flug_us ?? (b.flug != null ? umdrehungen(b.flug, v) : null), alt = false;
+  if (flug == null && b.flug === undefined && b.wert != null) { flug = umdrehungen(b.wert, v); alt = true; }   // ältere Datei: nur Mischwert
+  const tang = sp.streifend_ms ?? (sp.streifend_kmh != null ? sp.streifend_kmh / 3.6 : null);
+  return { flug, tang, alt, unter: b.stufe === "unterschnitt" };
+}
+// Spin je Schlag = Mittel aus Flugkurve und Griffigkeit × streifendes Tempo („Belag“)
+function spinRechne(sp, G) {
+  const r = spinRoh(sp); if (r.flug == null && r.tang == null) return null;
+  const vz = r.flug != null ? Math.sign(r.flug) || 1 : r.unter ? -1 : 1;
+  const belag = G && r.tang != null && r.tang > 1 ? vz * G * r.tang / (2 * Math.PI * BALL_R) : null;
+  const w = [r.flug, belag].filter(x => x != null); if (!w.length) return null;
+  const us = w.reduce((a, b) => a + b, 0) / w.length;
+  return { us, flug: r.flug, belag, unsicher: w.length < 2 || r.alt || Math.abs(r.flug - belag) > 0.4 * Math.max(Math.abs(r.flug), Math.abs(belag)) };
+}
+// Farbverlauf: blau = Unterschnitt, grau = ohne, gelb → orange → rot → lila = immer mehr Topspin
+const SPIN_STOPS = [[-60, [31, 95, 255]], [-20, [51, 195, 255]], [0, [214, 219, 226]], [25, [255, 210, 63]], [55, [241, 163, 60]], [85, [224, 83, 61]], [120, [176, 32, 138]]];
+function spinFarbe(us) {
+  const x = Math.max(-60, Math.min(120, us ?? 0));
+  for (let i = 1; i < SPIN_STOPS.length; i++) if (x <= SPIN_STOPS[i][0]) {
+    const [a, ca] = SPIN_STOPS[i - 1], [b, cb] = SPIN_STOPS[i], t = (x - a) / (b - a);
+    return `rgb(${ca.map((c, k) => Math.round(c + t * (cb[k] - c))).join(",")})`;
+  }
+  return "rgb(176,32,138)";
+}
+const spinLegende = () => `<div class="spinlegende" style="background:linear-gradient(90deg,${SPIN_STOPS.map(([u, c]) => `rgb(${c}) ${((u + 60) / 180 * 100).toFixed(1)}%`).join(",")})"></div>
+  <div class="spinskala"><span>−60 Unterschnitt</span><span>0</span><span>+30</span><span>+60</span><span>+90</span><span>+120 U/s Topspin</span></div>`;
+let spinBallNr = 0;
+// Ball von der Seite, fliegt nach rechts: Topspin dreht im Uhrzeigersinn, Unterschnitt dagegen. Drehung sichtbar verlangsamt.
+function spinBall(us, px = 64) {
+  const id = "sb" + (spinBallNr++), f = spinFarbe(us), a = Math.abs(us || 0);
+  const dauer = a < 2 ? 0 : Math.max(0.35, Math.min(5, 50 / a));
+  return `<svg class="spinball" width="${px}" height="${px}" viewBox="-50 -50 100 100" aria-label="Spin ${us == null ? "unbekannt" : Math.round(us) + " U/s"}">
+    <defs><radialGradient id="${id}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="${f}"/><stop offset="1" stop-color="${f}" stop-opacity=".75"/></radialGradient></defs>
+    <circle r="46" fill="url(#${id})" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
+    <g class="dreh" style="${dauer ? `animation-duration:${dauer.toFixed(2)}s;animation-direction:${us < 0 ? "reverse" : "normal"}` : "animation:none"}">
+      <path d="M-44 0 Q0 -16 44 0" stroke="rgba(0,0,0,.45)" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="0" cy="-30" r="5" fill="rgba(0,0,0,.45)"/></g></svg>`;
+}
+const usText = x => x == null ? "–" : `ca. ${x > 0 ? "+" : ""}${Math.round(x)} U/s`;
+// Seitenspin (Timo 24.11.): Richtung vom Schlagenden aus, in die der Ball abbiegt. Nur „bestätigt“ zählt (2 Flugstücke einig).
+const seiteText = x => !x ? "–" : x.bestaetigt ? `biegt nach ${x.richtung} ab${x.us != null ? ", ca. " + Math.round(x.us) + " U/s" : ""}` : "nicht sicher";
+async function spinDateiDazu(f) {
+  try { const text = await f.text(), d = JSON.parse(text); if (!d.schlaege) throw 0;
+    const name = f.name.replace(/\.(ttschlag|json)$/i, "");
+    await speichere({ id: name + "|" + d.titel, name, titel: d.titel, anzahl: d.schlaege.length, zeit: Date.now(), text });
+  } catch { dialog("Datei passt nicht", `${esc(f.name)} ist keine Analyse-Datei (.ttschlag).`); }
+}
+async function spinAuswahlZeigen(neuesteAn) {
+  const l = await alle(), box = $("spinAuswahl"); if (!box) return;
+  const vorher = new Set([...box.querySelectorAll("input:checked")].map(x => x.value));
+  box.innerHTML = l.length ? l.map((e, i) => `<label style="display:block;margin:4px 0"><input type="checkbox" value="${esc(e.id)}"${vorher.has(e.id) || (!vorher.size && i === 0) || (neuesteAn && i === 0) ? " checked" : ""}>
+    ${esc(e.name)} <small>· ${e.anzahl} Schläge · ${esc(e.titel)}</small></label>`).join("") : "Noch keine Analyse – oben hineingeben.";
+  $("spinSchlaegerListe").innerHTML = Object.keys(griffAlle()).map(n => `<option value="${esc(n)}">`).join("");
+  try { const n = localStorage.getItem("spin_schlaeger"); if (n && $("spinSchlaeger").value === "Mein Schläger") $("spinSchlaeger").value = n; } catch {}
+}
+async function spinRechnen() {
+  const ids = new Set([...$("spinAuswahl").querySelectorAll("input:checked")].map(x => x.value));
+  const l = (await alle()).filter(e => ids.has(e.id));
+  if (!l.length) { dialog("Spin errechnen", "Erst oben eine oder mehrere Analysen (.ttschlag) hineingeben und ankreuzen."); return; }
+  const name = spinSchlaeger(); try { localStorage.setItem("spin_schlaeger", name); } catch {}
+  const g = griffAlle(), gs = (g[name] ||= {});
+  const analysen = [];
+  let neu = 0, ohneSpin = 0;
+  for (const e of l) {          // 1. Lernen: jeder Ball mit Flugkurve UND streifendem Schläger zählt einmal (gleicher Ball = gleicher Schlüssel)
+    let d; try { d = JSON.parse(e.text); } catch { continue; }
+    const mit = d.schlaege.filter(s => s.spin?.dein_ball || s.spin?.zuspiel);
+    if (!mit.length) { ohneSpin++; continue; }
+    for (const s of mit) { const r = spinRoh(s.spin);
+      if (r.flug != null && !r.alt && r.tang > 1) { const v = 2 * Math.PI * BALL_R * Math.abs(r.flug) / r.tang;
+        if (v >= GRIFF_GRENZEN[0] && v <= GRIFF_GRENZEN[1]) { const k = e.id + "#" + s.nr; if (!(k in gs)) neu++; gs[k] = +v.toFixed(3); } } }
+    analysen.push({ e, d, mit });
+  }
+  griffSichern(g);
+  const G = griffMittel(name);
+  if (!analysen.length) { dialog("Spin errechnen", "In diesen Analysen steht noch kein Spin. Am PC neu erzeugen (schlag_ansicht.py --app) – nur Aufnahmen mit Ball-3D (240 Bilder/s) haben Spin."); return; }
+  let h = `<div class="bereich"><h2>Belag-Griffigkeit · ${esc(name)}</h2><div class="karte"><div class="spingross">
+    <div class="zahl">${G ? Math.round(100 * G.wert) + " %" : "–"}</div>
+    <div class="leise">${G ? `Mittelwert aus <b>${G.n} Bällen</b>${neu ? ` (${neu} neu gelernt)` : ""}. So viel der streifenden Schlägerbewegung kommt als Drehung im Ball an.
+      Lernt mit jeder Analyse dazu.` : "Noch nichts gelernt – dafür braucht es Schläge mit Flugkurve und erkanntem Schlägerblatt."}</div></div>
+    <button class="knopf klein" id="griffWeg" style="margin-top:8px">Gelerntes für „${esc(name)}“ löschen</button></div>
+    <h2>Farbverlauf</h2>${spinLegende()}</div>`;
+  for (const { e, d, mit } of analysen) {
+    const zeilen = mit.map(s => ({ s, x: spinRechne(s.spin, G?.wert), z: s.spin.zuspiel ? (s.spin.zuspiel.us ?? umdrehungen(s.spin.zuspiel.wert, s.spin.zuspiel.kmh / 3.6)) : null }));
+    const top = zeilen.filter(z => z.x && z.x.us > 0).map(z => z.x.us), mittel = top.length ? top.reduce((a, b) => a + b, 0) / top.length : null;
+    h += `<div class="bereich"><h2>${esc(e.name)}</h2><div class="karte"><div class="spingross">${spinBall(mittel, 88)}<div>
+      <div class="zahl">${usText(mittel)}</div><div class="leise">Mittel deiner Topspin-Bälle (${top.length} von ${d.schlaege.length} Schlägen) · ≈ ${mittel == null ? "–" : Math.round(mittel * 60 / 10) * 10} U/min</div></div></div>
+      <table class="spintab" style="margin-top:12px"><tr><th>Nr.</th><th>Schlag</th><th>Dein Ball</th><th>Tempo</th><th>Seitenspin*</th><th>Zuspiel</th></tr>
+      ${zeilen.map(({ s, x, z }) => `<tr><td>${s.nr}</td><td>${esc(s.schlagart ? artName(s.schlagart) : "–")}</td>
+        <td>${x ? spinBall(x.us, 30) + " " + usText(x.us) + (x.unsicher ? " <small class=leise>(unsicher)</small>" : "") : "–"}</td>
+        <td>${s.spin.dein_ball ? `<b>${s.spin.dein_ball.kmh} km/h</b>` : "–"}</td>
+        <td>${s.spin.seite ? seiteText(s.spin.seite) : "–"}</td>
+        <td>${z != null ? spinBall(z, 24) + " " + usText(z) : "–"}</td></tr>`).join("")}</table>
+      <p class="unter" style="margin-top:8px">Näherung (noch nicht mit dem bemalten Ball geeicht) – mit dem Trainer prüfen.
+        *Seitenspin ist ein Versuch: nur angezeigt, wenn der Ball vor und nach dem Aufprall drüben gleich abbiegt; noch nicht an Bällen mit bekanntem Seitenschnitt geprüft.</p></div></div>`;
+  }
+  if (ohneSpin) h += `<p class="unter">${ohneSpin} Analyse(n) ohne Spin übersprungen (ältere Datei oder ohne Ball-3D).</p>`;
+  $("spinErgebnis").innerHTML = h;
+  $("griffWeg").onclick = () => { if (!confirm(`Alles Gelernte für „${name}“ löschen?`)) return; const g2 = griffAlle(); delete g2[name]; griffSichern(g2); spinRechnen(); };
+  $("spinErgebnis").scrollIntoView({ behavior: "smooth" });
+}
+const spinLage = x => Math.max(0, Math.min(100, (x + 1) / 2.2 * 100));       // Leiste von −1 bis +1,2
+function spinKarte(titel, e, grenzen) {
+  if (!e) return "";
+  const [u, o] = (grenzen || [0.26, 0.78]).map(spinLage);
+  return `<div class="spin ${e.stufe}"><span>${titel}</span><b>${SPIN_NAME[e.stufe]}${e.unsicher ? ' <small style="font-weight:500;color:var(--leise)">(unsicher)</small>' : ""}</b>` +
+    (grenzen ? `<div class="spinleiste" style="background:linear-gradient(90deg,#33c3ff 0 ${u}%,#f1a33c ${u}% ${o}%,#e0533d ${o}%)"><i style="left:${spinLage(e.wert)}%"></i></div>` : "") +
+    `<span>Spin-Maß ${String(e.wert).replace(".", ",")} · <b>${e.kmh} km/h</b></span></div>`;
+}
+function spinHtml(sp) {
+  if (!sp) return "";
+  const blatt = sp.blatt_grad == null ? "" : `<div class="spin ohne"><span>Schlägerblatt im Treffpunkt</span><b>${Math.abs(sp.blatt_grad)}° ${sp.blatt_grad < 0 ? "geschlossen" : "offen"}</b>` +
+    (sp.streifend_kmh != null ? `<span>streifend <b>${sp.streifend_kmh} km/h</b></span>` : "") + `</div>`;
+  const G = griffMittel(spinSchlaeger()), x = spinRechne(sp, G?.wert);
+  const z = sp.zuspiel ? (sp.zuspiel.us ?? umdrehungen(sp.zuspiel.wert, sp.zuspiel.kmh / 3.6)) : null;
+  const baelle = x || z != null ? `<div class="spin ohne" style="display:flex;gap:12px;align-items:center">${x ? spinBall(x.us, 56) + `<span><b>${usText(x.us)}</b><br>dein Ball${x.unsicher ? " (unsicher)" : ""}</span>` : ""}
+    ${z != null ? spinBall(z, 40) + `<span>${usText(z)}<br>Zuspiel</span>` : ""}</div>` : "";
+  const seite = sp.seite ? `<div class="spin ohne"><span>Seitenspin (Versuch, ungeprüft)</span><b>${seiteText(sp.seite)}</b>
+    <span>${sp.seite.bestaetigt ? "vor und nach dem Aufprall gleich gemessen" : "nicht sicher – nur ein Flugstück oder uneinig"}</span></div>` : "";
+  return `<h3>Spin</h3><div class="spinbox">${spinKarte("Dein Ball", sp.dein_ball, sp.grenzen || [0.26, 0.78])}${spinKarte("Zuspiel (kam an)", sp.zuspiel, null)}${blatt}${baelle}${seite}</div>
+    <p class="unter">Vorläufige Messung aus Flugkurve + Schläger – mit dem Trainer prüfen.</p>`;
+}
+async function spinUebersicht(zuspiel) {
+  const l = await alle();
+  if (!l.length) { dialog("Spin", "Öffne zuerst eine Analyse (.ttschlag) – danach steht sie hier zur Auswahl."); return; }
+  const zeige = e => {
+    let d; try { d = JSON.parse(e.text); } catch { dialog("Spin", "Die Analyse ließ sich nicht lesen."); return; }
+    const mit = d.schlaege.filter(s => s.spin && (zuspiel ? s.spin.zuspiel : s.spin.dein_ball));
+    if (!mit.length) { dialog("Spin – " + esc(e.name), "In dieser Analyse steht noch kein Spin. Am PC neu erzeugen (schlag_ansicht.py --app) – nur Aufnahmen mit Ball-3D (240 Bilder/s) haben Spin."); return; }
+    const zaehl = {}; for (const s of mit) { const st = (zuspiel ? s.spin.zuspiel : s.spin.dein_ball).stufe; zaehl[st] = (zaehl[st] || 0) + 1; }
+    const kopf = Object.entries(zaehl).map(([st, n]) => `<div class="spin ${st}"><b>${n}×</b><span>${SPIN_NAME[st]}</span></div>`).join("");
+    const zeilen = mit.map(s => { const x = zuspiel ? s.spin.zuspiel : s.spin.dein_ball;
+      return `<tr><td>${s.nr}</td><td>${esc(s.schlagart ? artName(s.schlagart) : "–")}</td><td><span class="spin ${x.stufe}" style="padding:2px 8px;display:inline-block">${SPIN_NAME[x.stufe]}${x.unsicher ? " ?" : ""}</span></td><td>${String(x.wert).replace(".", ",")}</td><td><b>${x.kmh} km/h</b></td>` +
+        (zuspiel ? "" : `<td>${s.spin.blatt_grad == null ? "" : Math.abs(s.spin.blatt_grad) + "° " + (s.spin.blatt_grad < 0 ? "zu" : "offen")}</td>`) + `</tr>`; }).join("");
+    const dlg = document.createElement("div"); dlg.className = "bald-dialog";
+    dlg.innerHTML = `<div style="max-width:720px;max-height:85vh;overflow:auto"><h3>${zuspiel ? "Spin vom Zuspieler" : "Spin deiner Schläge"} – ${esc(e.name)}</h3>
+      <div class="spinbox">${kopf}</div>
+      <table class="spintab" style="margin-top:12px"><tr><th>Nr.</th><th>Schlag</th><th>Stufe</th><th>Maß</th><th>Tempo</th>${zuspiel ? "" : "<th>Blatt</th>"}</tr>${zeilen}</table>
+      <p class="unter" style="margin-top:10px">${mit.length} von ${d.schlaege.length} Schlägen mit Ballkurve. Vorläufig – mit dem Trainer prüfen.</p>
+      <button class="knopf primaer">Schließen</button></div>`;
+    dlg.onclick = ev => { if (ev.target === dlg || ev.target.tagName === "BUTTON") dlg.remove(); };
+    document.body.appendChild(dlg);
+  };
+  if (l.length === 1) { zeige(l[0]); return; }
+  const w = document.createElement("div"); w.className = "bald-dialog";
+  w.innerHTML = `<div><h3>Welche Analyse?</h3>${l.map((e, i) => `<button class="knopf" style="display:block;width:100%;margin:6px 0" data-i="${i}">${esc(e.name)} <small>· ${esc(e.titel)}</small></button>`).join("")}</div>`;
+  w.onclick = ev => { const b = ev.target.closest("button"); if (b) { w.remove(); zeige(l[+b.dataset.i]); } else if (ev.target === w) w.remove(); };
+  document.body.appendChild(w);
+}
 
 async function zeigeListe() {
   const l = await alle();
@@ -479,9 +804,20 @@ const abl = $("ablage");
 ["dragenter", "dragover"].forEach(t => abl.addEventListener(t, e => { e.preventDefault(); abl.classList.add("ueber"); }));
 ["dragleave", "drop"].forEach(t => abl.addEventListener(t, e => { e.preventDefault(); abl.classList.remove("ueber"); }));
 abl.addEventListener("drop", e => e.dataTransfer.files[0] && oeffneDatei(e.dataTransfer.files[0]));
+// PC-App „TT Coach 3D PC“ (Timo 24.11.2026): Analyse per Adresse öffnen (?datei=/teilen/x.ttschlag oder eine Schlag-Ansicht)
+// oder per Nachricht vom PC-Fenster (Datei dorthin gezogen). Videos einer privaten Ansicht liegen neben ihr (videos/camNN.mp4).
+{ const url = new URLSearchParams(location.search).get("datei");
+  if (url && url.startsWith("/")) fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => {
+    window.VIDEO_BASIS = url.slice(0, url.lastIndexOf("/") + 1);
+    oeffneText(t, decodeURIComponent(url.split("/").slice(-1)[0] === "schlag_ansicht.html" ? url.split("/").slice(-3, -1).join(" · ") : url.split("/").pop()).replace(/\.ttschlag$/i, ""), true);
+  }).catch(e => { console.error("DATEIFEHLER", e && e.stack); dialog("Datei nicht geladen", esc(url) + " – " + esc(e.message || e)); }); }
+window.addEventListener("message", e => {
+  if (e.origin !== location.origin || e.data?.typ !== "ttschlag") return;
+  window.VIDEO_BASIS = ""; oeffneText(e.data.text, String(e.data.name || "Analyse").replace(/\.(ttschlag|json)$/i, ""), true);
+});
 // PC: Doppelklick auf .ttschlag (installierte App, file_handlers)
 if ("launchQueue" in window) launchQueue.setConsumer(async p => { if (p.files?.length) oeffneDatei(await p.files[0].getFile()); });
-// Handy: „Teilen → TT Technik“ (share_target, der Service Worker legt die Datei im Cache ab)
+// Handy: „Teilen → TT Coach 3D“ (share_target, der Service Worker legt die Datei im Cache ab)
 if (new URLSearchParams(location.search).has("geteilt") && "caches" in window) {
   caches.open("tt-geteilt").then(async c => { const r = await c.match("/geteilt"); if (r) { oeffneText(await r.text(), "Geteilte Analyse", true); c.delete("/geteilt"); } });
 }
@@ -596,6 +932,14 @@ function zeigeSchlaeger(j) {
 function zeigeBall(j) {
   if (!S.ball) { ballKugel.visible = ballSpur.visible = false; return; }
   const b = S.ball[j]; ballKugel.visible = !!b; if (b) ballKugel.position.copy(W(b[0], b[1], b[2]));
+  ballKugel.material.transparent = true; ballKugel.material.opacity = b && b[3] ? 0.45 : 1;   // b[3] = 1: aus der Flugbahn ergänzt
+  if (b) {          // Timo 24.11.: Spin als Farbe auf dem Ball (ohne Spin-Daten weiß wie bisher)
+    const nachher = S.frames[j] >= S.phasen.treffpunkt;
+    const us = !S.spin ? null : nachher ? spinRechne(S.spin, griffMittel(spinSchlaeger())?.wert)?.us
+      : (S.spin.zuspiel ? (S.spin.zuspiel.us ?? umdrehungen(S.spin.zuspiel.wert, S.spin.zuspiel.kmh / 3.6)) : null);
+    const f = us == null ? "#ffffff" : spinFarbe(us);
+    ballKugel.material.color.set(f); ballKugel.material.emissive.set(us == null ? 0xffaa33 : f); ballKugel.material.emissiveIntensity = us == null ? .6 : .35;
+  }
   const spur = []; for (let i = Math.max(0, j - 60); i <= j; i++) if (S.ball[i]) spur.push(W(...S.ball[i]));
   ballSpur.visible = spur.length > 1; if (spur.length > 1) ballSpurGeo.setFromPoints(spur);
   ringe.children.forEach(r => r.visible = S.frames[j] >= r.userData.lokal - 2);
@@ -613,9 +957,16 @@ function phaseVon(f) {
   if (f <= ph.ausschwung) return "Ausschwung";
   return "Zurück in die Bereitschaft";
 }
+// Timo 24.11.: „alles nach dem Ausschwung per Knopf ausschalten“ – Zeitlupe, Zeitleiste und Video enden kurz nach dem Ausschwung
+let NUR_BIS = false; try { NUR_BIS = localStorage.getItem("nur_bis_ausschwung") === "1"; } catch {}
+const letzterK = () => !S ? 0 : NUR_BIS ? Math.min(S.frames.length - 1, naechster(S.phasen.ausschwung + Math.round(0.1 * FPS))) : S.frames.length - 1;
+function nurBisZeigen() { const b = $("nurBis"); if (b) { b.classList.toggle("aktiv", NUR_BIS); b.textContent = NUR_BIS ? "✓ Nur bis Ausschwung" : "Nur bis Ausschwung"; } }
+$("nurBis").onclick = () => { NUR_BIS = !NUR_BIS; try { localStorage.setItem("nur_bis_ausschwung", NUR_BIS ? "1" : "0"); } catch {}
+  nurBisZeigen(); if (S) waehle(D.schlaege.indexOf(S)); };
+nurBisZeigen();
 function setzeK(j, vonVideo = false) {
   if (!S) return;
-  k = Math.max(0, Math.min(S.frames.length - 1, j)); regler.value = k;
+  k = Math.max(0, Math.min(letzterK(), j)); regler.value = k;
   zeigeFrame(S.punkte[k]); zeigeBall(k); zeigeSchlaeger(k);
   $("phase").textContent = phaseVon(S.frames[k]);
   if (videoOk && !vonVideo) video.currentTime = videoZeit(S.frames[k]);
@@ -625,11 +976,11 @@ function blick(art) {
   const pos = { seite: [0, -d, .3], hinten: [-d, 0, .6], vorne: [d, 0, .6], oben: [.01, 0, d] }[art];
   kamera.position.copy(t).add(W(...pos)); steuer.update();
 }
-function stopp() { spielt = false; video.pause(); $("play").textContent = "▶"; }
+function stopp() { spielt = false; video.pause(); $("play").innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>'; }
 $("play").onclick = () => {
   if (spielt) return stopp();
-  spielt = true; $("play").textContent = "❚❚";
-  if (k >= S.frames.length - 1) setzeK(0);
+  spielt = true; $("play").innerHTML = '<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+  if (k >= letzterK()) setzeK(0);
   uhr = S.frames[k]; letzteZeit = performance.now();
   if (videoOk) { video.playbackRate = +tempo.value; video.play().catch(() => {}); }
 };
@@ -647,7 +998,7 @@ function schleife(jetzt) {
     let f;
     if (videoOk && !video.paused) f = bildAusZeit(video.currentTime);
     else { uhr += (jetzt - letzteZeit) / 1000 * FPS * +tempo.value; f = uhr; }
-    if (f > S.frames[S.frames.length - 1]) { setzeK(0); uhr = S.frames[0]; if (videoOk) video.play().catch(() => {}); }
+    if (f > S.frames[letzterK()]) { setzeK(0); uhr = S.frames[0]; if (videoOk) video.play().catch(() => {}); }
     else setzeK(naechster(f), videoOk && !video.paused);
   }
   letzteZeit = jetzt; steuer.update(); renderer.render(szene, kamera);
@@ -661,17 +1012,20 @@ function waehle(i) {
   [...$("schlaege").children].forEach((b, j) => b.classList.toggle("aktiv", j === i));
   $("schlaege").children[i].scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
   videoOk = false;
-  if (MIT_CLIPS) { if (S.clip) video.src = S.clip; } else video.src = "videos/" + D.videos[0];
-  regler.max = S.frames.length - 1;
+  if (MIT_CLIPS) { if (S.clip) video.src = S.clip; } else video.src = (window.VIDEO_BASIS || "") + "videos/" + D.videos[0];
+  regler.max = letzterK();
   const marken = $("marken"); marken.innerHTML = "";
   for (const [n, f] of Object.entries(S.phasen)) {
     const m = document.createElement("span"); m.className = "marke" + (n === "treffpunkt" ? " t" : "");
-    m.style.left = (100 * naechster(f) / (S.frames.length - 1)) + "%";
+    m.style.left = (100 * Math.min(naechster(f), letzterK()) / Math.max(1, letzterK())) + "%";
     m.textContent = (innerWidth < 600 ? { ausholen: "Aush.", treffpunkt: "Treff.", ausschwung: "Schw." }
       : { ausholen: "Ausholen", treffpunkt: "Treffpunkt", ausschwung: "Ausschwung" })[n];
     m.onclick = () => { stopp(); setzeK(naechster(f)); }; marken.appendChild(m);
   }
-  const hand = idx["RWrist"]; spurGeo.setFromPoints(S.punkte.map(w => W(w[3*hand], w[3*hand+1], w[3*hand+2])));
+  // Handspur nur Ausholen → Treffpunkt → Ausschwung (Timo 24.11.: über das ganze Fenster schloss das Zurückgehen in die
+  // Bereitschaft die Linie zu einer falschen „Ellipse“)
+  const hand = idx["RWrist"], sv = naechster(S.phasen.ausholen), sb = Math.min(S.frames.length - 1, naechster(S.phasen.ausschwung + Math.round(0.1 * FPS)));
+  spurGeo.setFromPoints(S.punkte.slice(sv, sb + 1).map(w => W(w[3*hand], w[3*hand+1], w[3*hand+2])));
   const hip = idx["Hip"], w0 = S.punkte[naechster(S.phasen.treffpunkt)];
   steuer.target.copy(W(w0[3*hip] + .3, w0[3*hip+1], .85));
   if (!kamera.userData.gesetzt) { blick("seite"); kamera.userData.gesetzt = true; }
@@ -685,40 +1039,101 @@ function waehle(i) {
     const r = new THREE.Mesh(new THREE.TorusGeometry(.05, .008, 8, 28), new THREE.MeshBasicMaterial({ color: 0xf1c40f }));
     r.position.copy(W(q[0], q[1], q[2])); r.lookAt(kamera.position); r.userData.lokal = S.ball_treffer.lokal; ringe.add(r);
   }
+  if (S.scheitel) {   // höchster Punkt des Balls = optimaler Treffpunkt bei Topspin und Flip (Timo 23.11.)
+    const q = S.scheitel.punkt;
+    const r = new THREE.Mesh(new THREE.TorusGeometry(.045, .007, 8, 28), new THREE.MeshBasicMaterial({ color: 0xb06cff }));
+    r.position.copy(W(q[0], q[1], q[2])); r.lookAt(kamera.position); r.userData.lokal = S.scheitel.lokal; ringe.add(r);
+  }
   zeigeBewertung();
   setzeK(naechster(S.phasen.ausholen));
 }
 
 // ---------------------------------------------------------------- Bewertung
-const fmt = (v, e) => (Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(2)) + (e ? " " + e : "");
+const fmt = (v, e) => v == null || !isFinite(v) ? "–" : (Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(2)) + (e ? " " + e : "");   // fehlender Messwert = „–“ (24.11.: Absturz)
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// ---------------------------------------------------------------- Platzierung (Timo 29.11.): wo landet MEIN Ball beim Gegner
+// Stufen vorläufig (Grenzen wie ballsituation: lang < 0,6 m vor der Grundlinie, halblang < 0,9 m) – die Regeln „richtig/falsch“ legt Timo fest.
+function platzierung(s) {
+  const o = (s.aufpralle || []).find(a => a.x > 0 && a.lokal >= s.phasen.treffpunkt);
+  return o ? bewerteAufprall(o) : null;
+}
+function bewerteAufprall(o) {
+  const bis = 1.37 - o.x;                                     // Abstand zur Grundlinie in m
+  const urteil = bis > 0.9 ? "zu kurz" : bis > 0.6 ? "halblang" : bis >= 0.1 ? "gut lang" : "zu lang";
+  const note = bis < 0.15 ? Math.max(0, 40 + 60 * bis / 0.15) : bis <= 0.5 ? 100 : 100 * (1.37 - bis) / 0.87;
+  const farbe = { "zu kurz": "#ff9f43", halblang: "#f1c40f", "gut lang": "#2fbf71", "zu lang": "#ff5c5c" }[urteil];
+  return { x: o.x, y: o.y, bis, urteil, note: Math.round(note), farbe };
+}
+function platzHtml() {
+  const alle = D.schlaege.map(platzierung);
+  const hier = platzierung(S);
+  const punkte = alle.map((p, i) => p && `<circle data-i="${i}" cx="${(137 + p.x * 100).toFixed(1)}" cy="${(76.25 - p.y * 100).toFixed(1)}" r="${D.schlaege[i] === S ? 6 : 4}" fill="${p.farbe}" stroke="${D.schlaege[i] === S ? "#fff" : "#0006"}" stroke-width="${D.schlaege[i] === S ? 2.5 : 1}" opacity="${D.schlaege[i] === S ? 1 : .8}"><title>Schlag ${D.schlaege[i].nr}: ${p.urteil}, ${Math.round(p.bis * 100)} cm vor der Grundlinie</title></circle>`).filter(Boolean).join("");
+  const gueltig = alle.filter(Boolean);
+  if (!gueltig.length && !hier) return `<h3><svg style="width:18px;height:18px;display:inline;vertical-align:-3px;margin-right:6px"><use href="#i-platz"/></svg>Platzierung</h3><p class="unter">Kein Aufprall deiner Bälle erkannt.</p>`;
+  const zahl = u => gueltig.filter(p => p.urteil === u).length;
+  const kopf = hier ? `<p><b style="color:${hier.farbe}">${hier.urteil}</b> · ${Math.round(hier.bis * 100)} cm vor der Grundlinie · Note ${hier.note}/100</p>`
+                    : `<p class="unter">Bei diesem Schlag kein Aufprall deines Balls erkannt.</p>`;
+  const mittel = gueltig.length ? Math.round(gueltig.reduce((a, p) => a + p.note, 0) / gueltig.length) : 0;
+  return `<h3><svg style="width:18px;height:18px;display:inline;vertical-align:-3px;margin-right:6px"><use href="#i-platz"/></svg>Platzierung</h3>${kopf}
+    <svg viewBox="0 0 274 152.5" role="img" aria-label="Tisch von oben mit den Aufprallpunkten deiner Bälle">
+      <rect width="274" height="152.5" rx="4" fill="#1f4fa0"/><rect x="137" width="137" height="152.5" fill="#fff1"/>
+      <g stroke="#fff" stroke-width="1" fill="none"><line x1="137" y1="0" x2="137" y2="152.5" stroke-width="2"/><line x1="0" y1="76.25" x2="274" y2="76.25" opacity=".25"/>
+        <g stroke-dasharray="3 3" opacity=".3"><line x1="184" y1="0" x2="184" y2="152.5"/><line x1="214" y1="0" x2="214" y2="152.5"/><line x1="264" y1="0" x2="264" y2="152.5"/></g></g>
+      <text x="6" y="12" font-size="9" fill="#fff9">du</text><text x="268" y="12" font-size="9" fill="#fff9" text-anchor="end">Gegner</text>${punkte}</svg>
+    <p class="unter">Alle ${gueltig.length} Bälle von dir: ${zahl("zu kurz")} zu kurz · ${zahl("halblang")} halblang · ${zahl("gut lang")} gut lang · ${zahl("zu lang")} zu lang · Ø Note ${mittel}/100.
+      Punkt antippen = zu diesem Schlag. Stufen vorläufig, Grenzen: 90 / 60 / 10 cm vor der Grundlinie.</p>`;
+}
+// Ende der Analyse: eine Platte mit ALLEN Aufprallen (jeder Aufprall nur einmal, auch wenn er in zwei Schlag-Fenstern liegt)
+function endeHtml() {
+  const einmal = new Map();
+  D.schlaege.forEach((s, i) => (s.aufpralle || []).forEach(o => { const k = o.frame ?? `${s.nr}-${o.lokal}`; if (!einmal.has(k)) einmal.set(k, { o, i }); }));
+  const alle = [...einmal.values()];
+  if (!alle.length) return "";
+  const meine = alle.filter(a => a.o.x > 0);
+  const punkt = ({ o, i }) => { const p = o.x > 0 ? bewerteAufprall(o) : null;
+    return `<circle data-i="${i}" cx="${(137 + o.x * 100).toFixed(1)}" cy="${(76.25 - o.y * 100).toFixed(1)}" r="5" fill="${p ? p.farbe : "#33c3ff"}" stroke="#0007" stroke-width="1"><title>${esc(o.text || "")}</title></circle>`; };
+  const zahl = u => meine.filter(a => bewerteAufprall(a.o).urteil === u).length;
+  return `<h2><svg style="width:18px;height:18px;display:inline;vertical-align:-3px;margin-right:6px"><use href="#i-platz"/></svg>Alle Aufpralle</h2>
+    <svg viewBox="0 0 274 152.5" role="img" aria-label="Tisch von oben mit allen Aufprallpunkten">
+      <rect width="274" height="152.5" rx="4" fill="#1f4fa0"/>
+      <g stroke="#fff" fill="none"><line x1="137" y1="0" x2="137" y2="152.5" stroke-width="2"/><line x1="0" y1="76.25" x2="274" y2="76.25" opacity=".25"/></g>
+      <text x="6" y="12" font-size="9" fill="#fff9">du</text><text x="268" y="12" font-size="9" fill="#fff9" text-anchor="end">Gegner</text>${alle.map(punkt).join("")}</svg>
+    <p class="unter">Blau = Ball kommt zu dir (${alle.length - meine.length}) · deine Bälle (${meine.length}): <span style="color:#ff9f43">zu kurz ${zahl("zu kurz")}</span> ·
+      <span style="color:#f1c40f">halblang ${zahl("halblang")}</span> · <span style="color:#2fbf71">gut lang ${zahl("gut lang")}</span> · <span style="color:#ff5c5c">zu lang ${zahl("zu lang")}</span>.
+      Punkt antippen = zu diesem Schlag.</p>`;
+}
 function zeigeBewertung() {
   $("kopfzeile").textContent = `Schlag ${S.nr}`;
-  $("beschr").textContent = (S.beschriftet ? `${S.schlagart.replace("_", " ")} · ${S.ballsituation.replaceAll("_", " ")} · ` : "") + `bei ${S.zeit_s} s`;
+  $("beschr").textContent = (S.schlagart ? artName(S.schlagart) + " · " : "") + (S.ballsituation ? S.ballsituation.replaceAll("_", " ") + " · " : "") + `bei ${S.zeit_s} s`;
   let h = "";
   if (!S.beschriftet) h = `<p class="unter">Noch nicht beschriftet – ohne Schlagart und Ballsituation gibt es keine Bewertung, nur Messwerte.</p>`;
-  else if (!S.referenz) h = D.hinweis_referenz === "" ? "" : `<p class="unter">Für diese Kombination gibt es noch keine Vergleichswerte.</p>`;
-  else if (!S.tipps.length) h = `<div class="tipp gut"><div class="k">Ergebnis</div><b>Alles im Zielbereich 👍</b></div>`;
+  else if (!S.referenz && S.regeln_offen) h = `<p class="unter">Für den <b>${esc(artName(S.schlagart))}</b> warten ${Number(S.regeln_offen)} Regeln auf die Freigabe. Bis dahin: Bewegung, Phasen und Messwerte, noch keine Tipps.</p>`;
+  else if (!S.referenz) h = `<p class="unter">Für den <b>${esc(artName(S.schlagart))}</b> gibt es noch keine Leitbild-Zielwerte – du siehst Bewegung, Phasen und alle Messwerte, aber noch keine Tipps. Mit dem Trainer besprechen.</p>`;
+  else if (!S.tipps.length) h = `<div class="tipp gut"><div class="k">Ergebnis</div><b>Alles im Zielbereich</b></div>`;
   else h = `<h3>Verbesserung</h3>` + S.tipps.map((t, i) => `<div class="tipp ${i ? "" : "haupt"}">
-      <div class="k">${i ? "Danach" : "Hauptpunkt"} · ${esc(t.regel)}</div><b>${esc(t.tipp)}</b><span class="unter">${esc(t.befund)}</span></div>`).join("");
+      <div class="k">${i ? "Danach" : "Hauptpunkt"} · ${esc(t.regel)}</div><b>${esc(t.tipp)}</b><span class="unter">${esc(t.befund)}</span>${t.uebung ? `<span class="unter"><br>Übung: ${esc(t.uebung)}</span>` : ""}</div>`).join("");
   $("tipps").innerHTML = h;
   const T = S.treffen;
   if (T) {
     const k = (wert, name) => wert == null ? "" :
-      `<div class="kachel"><b>${wert.toFixed(1).replace(".", ",")}<small> m/s</small></b><span>${name}</span></div>`;
+      `<div class="kachel tempo"><b>${Math.round(wert * 3.6)}<small> km/h</small></b><span>${name}</span></div>`;   // Timo 23.11.: km/h, hervorgehoben
     $("tipps").innerHTML += `<h3>Im Treffpunkt</h3><div class="kacheln">${k(T.hand_ms, "Hand")}${k(T.schlaeger_ms, "Schläger")}${k(T.ball_ms, "Ball danach")}</div>` +
       (T.schnitt ? `<p class="schnitt"><b>${esc(T.schnitt)}</b> <span class="unter">· Ball ${String(T.verhaeltnis).replace(".", ",")}× so schnell wie der Schläger
         (Treffen ≈ 1,2×, Streicheln deutlich darunter – vorläufige Einordnung, mit Trainer prüfen)</span></p>` : "");
   }
+  $("tipps").innerHTML += spinHtml(S.spin);
   const zeilenBall = [];
+  if (S.scheitel) zeilenBall.push(["#b06cff", S.scheitel.text]);
   if (S.ball_treffer) zeilenBall.push(["#f1c40f", S.ball_treffer.text]);
   for (const o of (S.aufpralle || [])) zeilenBall.push([o.x > 0 ? "#2fbf71" : "#33c3ff", o.text]);
   $("ball").innerHTML = S.ball ? `<h3>Ball</h3>` + (zeilenBall.length ? zeilenBall.map(([f, t]) => `<div><i style="background:${f}"></i><span>${esc(t)}</span></div>`).join("")
       : `<p class="unter">Kein Aufprall sicher erkannt.</p>`) +
-      `<p class="unter">Blau = Ball kommt zu dir · Grün = dein Ball beim Gegner · Gelb = Treffpunkt am Schläger</p>` : "";
+      `<p class="unter">Blau = Ball kommt zu dir · Grün = dein Ball beim Gegner · Gelb = Treffpunkt am Schläger · Lila = höchster Punkt des Balls</p>` : "";
+  $("platz").innerHTML = platzHtml();
+  $("ende").innerHTML = endeHtml(); $("ende").onclick = $("platz").onclick = e => { const i = e.target.dataset?.i; if (i != null) waehle(+i); };
   const zeilen = S.zeilen.map(z => {
     const st = z.status ? (z.status === "ok" ? `<span class="st-ok">✓</span>` : `<span class="st-warn">${z.status === "hoch" ? "zu hoch" : "zu niedrig"}</span>`) : "";
-    const ber = z.bereich ? `${fmt(z.bereich[0])} – ${fmt(z.bereich[1])}` : "";
+    const ber = !z.bereich ? "" : z.bereich[0] === null ? `bis ${fmt(z.bereich[1])}` : z.bereich[1] === null ? `ab ${fmt(z.bereich[0])}` : `${fmt(z.bereich[0])} – ${fmt(z.bereich[1])}`;
     return `<tr><td>${esc(z.name)}</td><td class="w">${fmt(z.wert, z.einheit)}</td><td class="w unter">${ber}</td><td>${st}</td></tr>`;
   }).join("");
   $("tabelle").innerHTML = `<tr><td><b>Messwert</b></td><td class="w"><b>Wert</b></td><td class="w"><b>${S.referenz ? "Ziel" : ""}</b></td><td></td></tr>` + zeilen;
@@ -741,10 +1156,22 @@ function starteAnsicht(daten, name) {
   platz(); if (!window._platz) { window._platz = true; addEventListener("resize", platz); }
   if (!renderer) baueSzene(); else { szene.clear(); renderer.domElement.remove(); renderer.dispose(); renderer = null; baueSzene(); }
   const leiste = $("schlaege"); leiste.innerHTML = "";
+  // Filter nach Schlagart (nur wenn mehrere Schlagarten in der Datei sind)
+  const arten = {}; D.schlaege.forEach(s => { arten[s.schlagart || ""] = (arten[s.schlagart || ""] || 0) + 1; });
+  const filter = $("artfilter"); filter.innerHTML = "";
+  if (Object.keys(arten).length > 1) {
+    const knopf = (a, text) => { const b = document.createElement("button"); b.textContent = text; b.dataset.art = a;
+      b.onclick = () => { filter.querySelectorAll("button").forEach(x => x.classList.toggle("aktiv", x === b));
+        let erst = -1; [...leiste.children].forEach((k, j) => { const ja = a === "*" || (D.schlaege[j].schlagart || "") === a;
+          k.classList.toggle("versteckt", !ja); if (ja && erst < 0) erst = j; }); if (erst >= 0) waehle(erst); };
+      filter.appendChild(b); return b; };
+    knopf("*", `Alle (${D.schlaege.length})`).classList.add("aktiv");
+    Object.entries(arten).sort((x, y) => y[1] - x[1]).forEach(([a, n]) => knopf(a, `${artName(a)} (${n})`));
+  }
   D.schlaege.forEach((s, i) => {
     const b = document.createElement("button");
     const farbe = !s.referenz ? "transparent" : s.tipps.length ? "var(--warn)" : "var(--gut)";
-    b.innerHTML = `${s.nr}<i style="background:${farbe}"></i>`; b.title = `Schlag ${s.nr} bei ${s.zeit_s} s`;
+    b.innerHTML = `${s.nr}<i style="background:${farbe}"></i>`; b.title = `Schlag ${s.nr} · ${artName(s.schlagart)} · bei ${s.zeit_s} s`;
     b.onclick = () => waehle(i); leiste.appendChild(b);
   });
   waehle(0);

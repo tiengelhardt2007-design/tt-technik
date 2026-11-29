@@ -1,5 +1,5 @@
-// TT Technik – Service Worker: App offline verfügbar + Dateien über „Teilen“ empfangen.
-const CACHE = "tt-technik-v2";   // v2 (15.11.): eigene Seiten zuerst aus dem Netz → Updates kommen sofort an
+// TT Coach 3D – Service Worker: App offline verfügbar + Dateien über „Teilen“ empfangen.
+const CACHE = "tt-technik-v3";   // v2 (15.11.): eigene Seiten zuerst aus dem Netz → Updates kommen sofort an
 const DATEIEN = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png",
   "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
   "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js"];
